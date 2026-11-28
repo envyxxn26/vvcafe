@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>V&V Cafe | Coffee by day, cocktails by night</title>
+  <meta name="description" content="A mini bar serving specialty coffee in the morning and cocktails after dark.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/CSS/styles.css">
+  <noscript><style>.tp-preloader { display: none; }</style></noscript>
+</head>
+<body>
+  <!-- Preloader-->
+  <div class="tp-preloader" id="preloader" role="status" aria-label="Loading">
+    <div class="tp-loader"></div>
+  </div>
+
+  <a class="skip" href="#menu">Skip to menu</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="V&V Cafe home">
+      <!-- LOGO PLACEHOLDER: replace this block with <img src="logo.svg" alt="V&V Cafe logo"> -->
+      <span class="logo-placeholder" aria-hidden="true">Logo</span>
+      <span class="brand-name">V&V Cafe</span>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#menu">Drinks</a>
+      <a href="#testimonials">Testimonials</a>
+      <a class="btn btn-small" href="#book">Book an event</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>Coffee until the sun sets. Cocktails after.</h1>
+        <p class="lead">Eight stools, one espresso machine, one shaker. V&V Cafe is a mini bar that changes its whole personality when the light does.</p>
+        <div class="mode-switch" role="group" aria-label="Choose the time of day">
+          <button type="button" class="mode-btn" data-set-mode="day" aria-pressed="true">Morning coffee</button>
+          <button type="button" class="mode-btn" data-set-mode="night" aria-pressed="false">Evening bar</button>
+        </div>
+        <p class="mode-note" id="mode-note" aria-live="polite">Open 7:00 am to 4:00 pm. Espresso, filter and pastries.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orb"></div>
+        <div class="cup">
+          <div class="cup-body"></div>
+          <div class="cup-handle"></div>
+          <div class="steam steam-1"></div>
+          <div class="steam steam-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>What we pour</h2>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true" data-tab="coffee">Coffee</button>
+        <button role="tab" id="tab-cocktails" aria-controls="panel-cocktails" aria-selected="false" data-tab="cocktails" tabindex="-1">Cocktails</button>
+        <button role="tab" id="tab-bites" aria-controls="panel-bites" aria-selected="false" data-tab="bites" tabindex="-1">Small bites</button>
+      </div>
+
+      <div class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+        <ul class="items">
+          <li><div><h3>Flat white</h3><p>Double ristretto, silky steamed milk.</p></div><span class="price">$4.50</span></li>
+          <li><div><h3>Espresso tonic</h3><p>Single origin shot over tonic and orange peel.</p></div><span class="price">$5.50</span></li>
+          <li><div><h3>Cold brew</h3><p>Steeped 18 hours, served over one big cube.</p></div><span class="price">$5.00</span></li>
+          <li><div><h3>Affogato</h3><p>Vanilla gelato drowned in espresso. Add amaretto for $3.</p></div><span class="price">$7.00</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-cocktails" role="tabpanel" aria-labelledby="tab-cocktails" hidden>
+        <ul class="items">
+          <li><div><h3>Espresso martini</h3><p>Vodka, our espresso, coffee liqueur, pinch of salt.</p></div><span class="price">$12</span></li>
+          <li><div><h3>Smoked old fashioned</h3><p>Bourbon, demerara, bitters, a cloud of oak smoke.</p></div><span class="price">$13</span></li>
+          <li><div><h3>Garden spritz</h3><p>Aperitivo, prosecco, cucumber, basil.</p></div><span class="price">$11</span></li>
+          <li><div><h3>Mezcal negroni</h3><p>Mezcal, sweet vermouth, bitter orange.</p></div><span class="price">$13</span></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-bites" role="tabpanel" aria-labelledby="tab-bites" hidden>
+        <ul class="items">
+          <li><div><h3>Almond croissant</h3><p>Baked each morning, gone by noon.</p></div><span class="price">$4.00</span></li>
+          <li><div><h3>Marcona almonds</h3><p>Warm, rosemary and sea salt.</p></div><span class="price">$5.00</span></li>
+          <li><div><h3>Cheese and olive plate</h3><p>Three cheeses, marinated olives, crisp bread.</p></div><span class="price">$14</span></li>
+          <li><div><h3>Dark chocolate bark</h3><p>Hazelnut and espresso nib.</p></div><span class="price">$6.00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section split" id="story">
+      <div>
+        <h2>Small on purpose</h2>
+        <p>We built Tiny Pour around one idea: a good drink needs a good seat, not a big room. With only eight stools, your bartender knows your order by the second visit.</p>
+        <p>Mornings, we roast-to-order beans from small farms. Evenings, the same counter turns over to local spirits, house bitters and fresh juice squeezed to order.</p>
+      </div>
+      <figure class="photo-placeholder" role="img" aria-label="Photo placeholder">
+        <span>Photo placeholder</span>
+      </figure>
+    </section>
+
+    <section class="section" id="visit">
+      <h2>Come by</h2>
+      <div class="visit-grid">
+        <div>
+          <h3>Hours</h3>
+          <dl class="hours">
+            <div><dt>Mon to Fri</dt><dd>7:00 am to 11:00 pm</dd></div>
+            <div><dt>Saturday</dt><dd>8:00 am to 12:00 am</dd></div>
+            <div><dt>Sunday</dt><dd>8:00 am to 6:00 pm</dd></div>
+          </dl>
+          <p class="small">Coffee until 4:00 pm. Cocktails from 4:00 pm.</p>
+        </div>
+        <div>
+          <h3>Find us</h3>
+          <address>123 Sample Street<br>Your City, 0000<br><a href="tel:+10000000000">+1 000 000 0000</a><br><a href="mailto:hello@tinypour.example">hello@tinypour.example</a></address>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reserve" id="reserve">
+      <h2>Reserve a stool</h2>
+      <p>Walk-ins are always welcome. Book ahead for groups of up to four.</p>
+      <form id="reserve-form" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+          <span class="error" id="err-name"></span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <span class="error" id="err-email"></span>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required>
+          <span class="error" id="err-date"></span>
+        </div>
+        <div class="field">
+          <label for="guests">Guests</label>
+          <select id="guests" name="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+        <button class="btn" type="submit">Request a stool</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Tiny Pour. Please drink responsibly. Must be of legal drinking age to order alcohol.</p>
+  </footer>
+
+  <script src="/JS/script.js"></script>
+</body>
+</html>
