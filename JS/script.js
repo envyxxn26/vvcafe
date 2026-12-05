@@ -5,8 +5,8 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
 
   var notes = {
-    day: 'Open 7:00 am to 4:00 pm. Espresso, filter and pastries.',
-    night: 'Open 4:00 pm to 11:00 pm. Cocktails, wine and small plates.'
+    day: 'Coffee and cocktails, all day.',
+    night: 'Coffee and cocktails, all night.'
   };
 
   /* ---------- Day / night mode ---------- */
@@ -15,8 +15,7 @@
     modeButtons.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-mode') === mode));
     });
-    modeNote.textContent = notes[mode];
-    showTab(mode === 'night' ? 'cocktails' : 'coffee');
+    if (modeNote) modeNote.textContent = notes[mode];
     if (userChosen) {
       try { localStorage.setItem('tinypour-mode', mode); } catch (e) {}
     }
@@ -55,6 +54,58 @@
     });
   });
 
+  /* ---------- Menu pagination (one page per menu group) ---------- */
+  function buildPager(panel) {
+    var pages = [];
+    Array.prototype.slice.call(panel.querySelectorAll('.menu-group')).forEach(function (h) {
+      var list = h.nextElementSibling;
+      var page = document.createElement('div');
+      page.className = 'menu-page';
+      h.parentNode.insertBefore(page, h);
+      page.appendChild(h);
+      page.appendChild(list);
+      pages.push(page);
+    });
+    if (pages.length < 2) return;
+
+    var pager = document.createElement('nav');
+    pager.className = 'pager';
+    pager.setAttribute('aria-label', 'Menu pages');
+    panel.appendChild(pager);
+    var current = 0;
+
+    function button(label, ariaLabel, onClick) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      b.setAttribute('aria-label', ariaLabel);
+      b.addEventListener('click', onClick);
+      pager.appendChild(b);
+      return b;
+    }
+
+    var prev = button('‹ Prev', 'Previous page', function () { go(current - 1); });
+    var numbers = pages.map(function (page, i) {
+      var title = page.querySelector('.menu-group').textContent;
+      return button(String(i + 1), 'Page ' + (i + 1) + ': ' + title, function () { go(i); });
+    });
+    var next = button('Next ›', 'Next page', function () { go(current + 1); });
+
+    function go(i) {
+      current = i;
+      pages.forEach(function (p, n) { p.hidden = n !== i; });
+      numbers.forEach(function (b, n) {
+        if (n === i) b.setAttribute('aria-current', 'page');
+        else b.removeAttribute('aria-current');
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === pages.length - 1;
+    }
+    go(0);
+  }
+
+  document.querySelectorAll('.panel').forEach(buildPager);
+
   /* ---------- Mobile nav ---------- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
@@ -73,7 +124,7 @@
   var form = document.getElementById('reserve-form');
   var status = document.getElementById('form-status');
   var dateInput = document.getElementById('date');
-  dateInput.min = new Date().toISOString().split('T')[0];
+  if (dateInput) dateInput.min = new Date().toISOString().split('T')[0];
 
   function setError(id, message) {
     var input = document.getElementById(id);
@@ -82,7 +133,7 @@
     return !message;
   }
 
-  form.addEventListener('submit', function (e) {
+  if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = form.name.value.trim();
     var email = form.email.value.trim();
@@ -117,6 +168,7 @@
   if (document.readyState === 'complete') hidePreloader();
   else window.addEventListener('load', hidePreloader);
 
-  document.getElementById('year').textContent = new Date().getFullYear();
+  var year = document.getElementById('year');
+  if (year) year.textContent = new Date().getFullYear();
   setMode(initialMode(), false);
 })();

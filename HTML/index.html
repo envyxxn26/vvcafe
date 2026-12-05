@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>V&V Cafe | Coffee by day, cocktails by night</title>
-  <meta name="description" content="A mini bar serving specialty coffee in the morning and cocktails after dark.">
+  <title>V&V Cafe | Your occasion. Your choice. Our craft.</title>
+  <meta name="description" content="A mini bar serving specialty coffee and cocktails all day, from open to close.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/CSS/styles.css">
+  <link rel="stylesheet" href="../CSS/styles.css">
   <noscript><style>.tp-preloader { display: none; }</style></noscript>
 </head>
 <body>
@@ -21,31 +21,24 @@
 
   <header class="site-header">
     <a class="brand" href="#top" aria-label="V&V Cafe home">
-      <!-- LOGO PLACEHOLDER: replace this block with <img src="logo.svg" alt="V&V Cafe logo"> -->
-      <span class="logo-placeholder" aria-hidden="true">Logo</span>
-      <span class="brand-name">V&V Cafe</span>
+      <img class="logo" src="../assets/logo.png" alt="V&V Cafe logo" width="44" height="44">
     </a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="nav">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
+      <a href="#top">Home</a>
       <a href="#menu">Drinks</a>
       <a href="#testimonials">Testimonials</a>
-      <a class="btn btn-small" href="#book">Book an event</a>
+      <a href="#visit">Visit</a>
+      <a class="btn btn-small" href="#visit">Book an event</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero" id="about">
       <div class="hero-copy">
-        <h1>Coffee until the sun sets. Cocktails after.</h1>
-        <p class="lead">Eight stools, one espresso machine, one shaker. V&V Cafe is a mini bar that changes its whole personality when the light does.</p>
-        <div class="mode-switch" role="group" aria-label="Choose the time of day">
-          <button type="button" class="mode-btn" data-set-mode="day" aria-pressed="true">Morning coffee</button>
-          <button type="button" class="mode-btn" data-set-mode="night" aria-pressed="false">Evening bar</button>
-        </div>
-        <p class="mode-note" id="mode-note" aria-live="polite">Open 7:00 am to 4:00 pm. Espresso, filter and pastries.</p>
+        <h1>V&V Cafe: A cafe & bar experience, tailored to you.</h1>
+        <p class="lead">Whether it's freshly brewed coffee, handcrafted cocktails, or a little of both,
+                        we bring a personalized cafe and bar experience to your special occasions and gatherings.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="orb"></div>
@@ -55,53 +48,123 @@
           <div class="steam steam-1"></div>
           <div class="steam steam-2"></div>
         </div>
+        <div class="cocktail">
+          <div class="cocktail-glass">
+            <div class="cocktail-liquid"></div>
+          </div>
+          <div class="cocktail-straw"></div>
+          <div class="cocktail-garnish"></div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="menu">
-      <h2>What we pour</h2>
+      <h2>Our Menu</h2>
+      <p class="menu-intro">Here’s a list of drinks that we serve.</p>
       <div class="tabs" role="tablist" aria-label="Menu categories">
-        <button role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true" data-tab="coffee">Coffee</button>
-        <button role="tab" id="tab-cocktails" aria-controls="panel-cocktails" aria-selected="false" data-tab="cocktails" tabindex="-1">Cocktails</button>
-        <button role="tab" id="tab-bites" aria-controls="panel-bites" aria-selected="false" data-tab="bites" tabindex="-1">Small bites</button>
+        <button role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="true" data-tab="cafe">Cafe List</button>
+        <button role="tab" id="tab-bar" aria-controls="panel-bar" aria-selected="false" data-tab="bar" tabindex="-1">Bar List</button>
+        <button role="tab" id="tab-tea" aria-controls="panel-tea" aria-selected="false" data-tab="tea" tabindex="-1">Tea</button>
+        <button role="tab" id="tab-korean" aria-controls="panel-korean" aria-selected="false" data-tab="korean" tabindex="-1">Korean Specials</button>
       </div>
 
-      <div class="panel" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee">
+      <div class="panel" id="panel-cafe" role="tabpanel" aria-labelledby="tab-cafe">
+        <h3 class="menu-group">Coffee</h3>
         <ul class="items">
-          <li><div><h3>Flat white</h3><p>Double ristretto, silky steamed milk.</p></div><span class="price">$4.50</span></li>
-          <li><div><h3>Espresso tonic</h3><p>Single origin shot over tonic and orange peel.</p></div><span class="price">$5.50</span></li>
-          <li><div><h3>Cold brew</h3><p>Steeped 18 hours, served over one big cube.</p></div><span class="price">$5.00</span></li>
-          <li><div><h3>Affogato</h3><p>Vanilla gelato drowned in espresso. Add amaretto for $3.</p></div><span class="price">$7.00</span></li>
+          <li><h4>Americano</h4><span class="price">Hot (12oz) ₱85 · Cold (16oz) ₱100</span></li>
+          <li><h4>Cafe Latte</h4><span class="price">Hot (12oz) ₱100 · Cold (16oz) ₱120</span></li>
+          <li><h4>Cappuccino</h4><span class="price">Hot (12oz) ₱100 · Cold (16oz) ₱120</span></li>
+          <li><h4>Salted Caramel</h4><span class="price">Hot (12oz) ₱110 · Cold (16oz) ₱130</span></li>
+          <li><h4>Cafe Mocha</h4><span class="price">Hot (12oz) ₱110 · Cold (16oz) ₱130</span></li>
+          <li><h4>Spanish Latte</h4><span class="price">Hot (12oz) ₱110 · Cold (16oz) ₱130</span></li>
+        </ul>
+        <h3 class="menu-group">Non-Coffee</h3>
+        <ul class="items">
+          <li><h4>Matcha Latte</h4><span class="price">Hot (12oz) ₱110 · Cold (16oz) ₱130</span></li>
+          <li><h4>Oreo Matcha</h4><span class="price">Cold (16oz) ₱130</span></li>
+          <li><h4>Strawberry Matcha</h4><span class="price">Cold (16oz) ₱130</span></li>
+          <li><h4>Strawberry Latte</h4><span class="price">Cold (16oz) ₱130</span></li>
         </ul>
       </div>
 
-      <div class="panel" id="panel-cocktails" role="tabpanel" aria-labelledby="tab-cocktails" hidden>
+      <div class="panel" id="panel-bar" role="tabpanel" aria-labelledby="tab-bar" hidden>
+        <h3 class="menu-group">Classic Cocktails</h3>
         <ul class="items">
-          <li><div><h3>Espresso martini</h3><p>Vodka, our espresso, coffee liqueur, pinch of salt.</p></div><span class="price">$12</span></li>
-          <li><div><h3>Smoked old fashioned</h3><p>Bourbon, demerara, bitters, a cloud of oak smoke.</p></div><span class="price">$13</span></li>
-          <li><div><h3>Garden spritz</h3><p>Aperitivo, prosecco, cucumber, basil.</p></div><span class="price">$11</span></li>
-          <li><div><h3>Mezcal negroni</h3><p>Mezcal, sweet vermouth, bitter orange.</p></div><span class="price">$13</span></li>
+          <li><h4>Bela Luna</h4></li>
+          <li><h4>Amaretto Sour</h4></li>
+          <li><h4>Margarito</h4></li>
+          <li><h4>White Russian</h4></li>
+          <li><h4>Black Russian</h4></li>
+          <li><h4>Mudslide</h4></li>
+          <li><h4>Mai Tai</h4></li>
+        </ul>
+        <h3 class="menu-group">Signature Cocktails</h3>
+        <ul class="items">
+          <li><h4>Taguig Sunset</h4></li>
+          <li><h4>Rainbow Paradise</h4></li>
+          <li><h4>Lago Verde</h4></li>
+          <li><h4>Laguna Punch</h4></li>
+          <li><h4>Gewang</h4></li>
+          <li><h4>Basag</h4></li>
+          <li><h4>V&amp;V Slammer</h4></li>
+        </ul>
+        <h3 class="menu-group">V&amp;V Shooters</h3>
+        <ul class="items">
+          <li><h4>B52</h4></li>
+          <li><h4>Blowjob</h4></li>
+          <li><h4>4th of July</h4></li>
+          <li><h4>AMF</h4></li>
+          <li><h4>Tequila Shot</h4></li>
+          <li><h4>Flaming</h4></li>
+          <li><h4>Ferrari</h4></li>
         </ul>
       </div>
 
-      <div class="panel" id="panel-bites" role="tabpanel" aria-labelledby="tab-bites" hidden>
+      <div class="panel" id="panel-tea" role="tabpanel" aria-labelledby="tab-tea" hidden>
+        <h3 class="menu-group">Milk Tea</h3>
         <ul class="items">
-          <li><div><h3>Almond croissant</h3><p>Baked each morning, gone by noon.</p></div><span class="price">$4.00</span></li>
-          <li><div><h3>Marcona almonds</h3><p>Warm, rosemary and sea salt.</p></div><span class="price">$5.00</span></li>
-          <li><div><h3>Cheese and olive plate</h3><p>Three cheeses, marinated olives, crisp bread.</p></div><span class="price">$14</span></li>
-          <li><div><h3>Dark chocolate bark</h3><p>Hazelnut and espresso nib.</p></div><span class="price">$6.00</span></li>
+          <li><h4>V&amp;V Classic Thai</h4></li>
+          <li><h4>Premium Taro</h4></li>
+          <li><h4>Red Velvet</h4></li>
+          <li><h4>Matcha</h4></li>
+          <li><h4>Okinawa</h4></li>
+          <li><h4>Brown Sugar</h4></li>
+        </ul>
+        <h3 class="menu-group">Fruit Tea</h3>
+        <ul class="items">
+          <li><h4>Lychee</h4></li>
+          <li><h4>Strawberry</h4></li>
+          <li><h4>Wintermelon</h4></li>
+          <li><h4>Yakult</h4></li>
+          <li><h4>Strawberry Yakult</h4></li>
+          <li><h4>Lychee Yakult</h4></li>
+        </ul>
+      </div>
+
+      <div class="panel" id="panel-korean" role="tabpanel" aria-labelledby="tab-korean" hidden>
+        <h3 class="menu-group">Korean Specials</h3>
+        <ul class="items">
+          <li><h4>Yogurt Soju</h4></li>
+          <li><h4>Korean Screwdriver</h4></li>
+          <li><h4>Cojinganmek</h4></li>
+          <li><h4>Ujjujju Melony</h4></li>
+          <li><h4>Energizer</h4></li>
+          <li><h4>Soju Coffee</h4></li>
+          <li><h4>Pineapple Soju</h4></li>
+          <li><h4>Soju Margarita</h4></li>
+          <li><h4>Korean Fruit Punch</h4></li>
         </ul>
       </div>
     </section>
 
-    <section class="section split" id="story">
-      <div>
-        <h2>Small on purpose</h2>
-        <p>We built Tiny Pour around one idea: a good drink needs a good seat, not a big room. With only eight stools, your bartender knows your order by the second visit.</p>
-        <p>Mornings, we roast-to-order beans from small farms. Evenings, the same counter turns over to local spirits, house bitters and fresh juice squeezed to order.</p>
-      </div>
-      <figure class="photo-placeholder" role="img" aria-label="Photo placeholder">
-        <span>Photo placeholder</span>
+    <section class="section" id="testimonials">
+      <h2>What our guests say</h2>
+      <figure class="testimonial">
+        <img class="testimonial-photo" src="../assets/testimonial.jpg" alt="Photo of a happy V&amp;V Cafe guest">
+        <div class="stars" role="img" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>
+          <p>&ldquo;I love all the drinks in the menu, it really brought the life to the party&rdquo;</p>
+        </blockquote>
       </figure>
     </section>
 
@@ -115,7 +178,7 @@
             <div><dt>Saturday</dt><dd>8:00 am to 12:00 am</dd></div>
             <div><dt>Sunday</dt><dd>8:00 am to 6:00 pm</dd></div>
           </dl>
-          <p class="small">Coffee until 4:00 pm. Cocktails from 4:00 pm.</p>
+          <p class="small">Coffee and cocktails served all day, every day we're open.</p>
         </div>
         <div>
           <h3>Find us</h3>
@@ -123,42 +186,12 @@
         </div>
       </div>
     </section>
-
-    <section class="section reserve" id="reserve">
-      <h2>Reserve a stool</h2>
-      <p>Walk-ins are always welcome. Book ahead for groups of up to four.</p>
-      <form id="reserve-form" novalidate>
-        <div class="field">
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-          <span class="error" id="err-name"></span>
-        </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <span class="error" id="err-email"></span>
-        </div>
-        <div class="field">
-          <label for="date">Date</label>
-          <input id="date" name="date" type="date" required>
-          <span class="error" id="err-date"></span>
-        </div>
-        <div class="field">
-          <label for="guests">Guests</label>
-          <select id="guests" name="guests">
-            <option>1</option><option selected>2</option><option>3</option><option>4</option>
-          </select>
-        </div>
-        <button class="btn" type="submit">Request a stool</button>
-        <p class="form-status" id="form-status" role="status"></p>
-      </form>
-    </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year">2026</span> Tiny Pour. Please drink responsibly. Must be of legal drinking age to order alcohol.</p>
+    <p>&copy; <span id="year">2026</span> V&amp;V Cafe. Please drink responsibly. Must be of legal drinking age to order alcohol.</p>
   </footer>
 
-  <script src="/JS/script.js"></script>
+  <script src="../JS/script.js"></script>
 </body>
 </html>
