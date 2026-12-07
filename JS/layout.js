@@ -15,7 +15,9 @@
           <a href="about.html"${current('about.html')}>About</a>
           <a href="menu.html"${current('menu.html')}>Menu</a>
           <a href="testimonials.html"${current('testimonials.html')}>Testimonials</a>
-          <a class="btn btn-small" href="booking.html"${current('booking.html')}>Book an Event</a>
+          <a href="booking.html"${current('booking.html')}>Book an Event</a>
+          <div class="auth" id="auth"></div>
+          <a class="btn btn-small" href="ordernow.html"${current('ordernow.html')}>Order Now</a>
         </nav>
       </header>`,
     footer: `
@@ -34,6 +36,7 @@
               <li><a href="about.html">About</a></li>
               <li><a href="menu.html">Menu</a></li>
               <li><a href="testimonials.html">Testimonials</a></li>
+              <li><a href="ordernow.html">Order Now</a></li>
               <li><a href="booking.html">Book an Event</a></li>
               <li><a href="about.html#visit">Contact &amp; Hours</a></li>
             </ul>
