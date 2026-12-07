@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Give us Feedback | V&V Cafe</title>
+  <meta name="description" content="Tell V&V Cafe about your experience and help us serve you better.">
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <noscript><style>.tp-preloader { display: none; }</style></noscript>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="tp-preloader" id="preloader" role="status" aria-label="Loading">
+    <div class="tp-loader"></div>
+  </div>
+
+  <a class="skip" href="#feedback">Skip to feedback form</a>
+
+  <div data-include="header"></div>
+
+  <main id="feedback" class="booking">
+    <div class="booking-intro">
+      <h1>Give us Feedback</h1>
+      <p class="lead">Your thoughts help us make every V&amp;V Cafe experience better.</p>
+    </div>
+
+    <form id="feedback-form" class="booking-form" novalidate>
+      <fieldset class="group">
+        <legend>About You</legend>
+        <div class="fields">
+          <div class="field">
+            <label for="fb-name">Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fb-name" name="name" autocomplete="name" required aria-describedby="err-fb-name">
+            <span class="error" id="err-fb-name"></span>
+          </div>
+          <div class="field">
+            <label for="fb-email">Email <span class="req" aria-hidden="true">*</span></label>
+            <input type="email" id="fb-email" name="email" autocomplete="email" required aria-describedby="err-fb-email">
+            <span class="error" id="err-fb-email"></span>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Your Experience</legend>
+        <div class="field">
+          <label for="fb-visit">What did you try us for? <span class="req" aria-hidden="true">*</span></label>
+          <select id="fb-visit" name="visit" required aria-describedby="err-fb-visit">
+            <option value="">Select one</option>
+            <option>Coffee</option>
+            <option>Alcohol</option>
+            <option>Both Coffee and Alcohol</option>
+          </select>
+          <span class="error" id="err-fb-visit"></span>
+        </div>
+        <fieldset class="subgroup">
+          <legend>How would you rate us? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="choices" role="radiogroup" aria-describedby="err-fb-rating">
+            <label class="choice"><input type="radio" name="rating" value="1"> 1 - Poor</label>
+            <label class="choice"><input type="radio" name="rating" value="2"> 2</label>
+            <label class="choice"><input type="radio" name="rating" value="3"> 3</label>
+            <label class="choice"><input type="radio" name="rating" value="4"> 4</label>
+            <label class="choice"><input type="radio" name="rating" value="5"> 5 - Excellent</label>
+          </div>
+          <span class="error" id="err-fb-rating"></span>
+        </fieldset>
+        <div class="field">
+          <label for="fb-message">Your feedback <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="fb-message" name="message" rows="6" required aria-describedby="err-fb-message"></textarea>
+          <span class="error" id="err-fb-message"></span>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Send feedback</button>
+      <p class="form-status" id="feedback-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <script src="../JS/layout.js"></script>
+  <script src="../JS/script.js"></script>
+</body>
+</html>

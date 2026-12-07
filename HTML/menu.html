@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Our Menu | V&V Cafe</title>
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <noscript><style>.tp-preloader { display: none; }</style></noscript>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="tp-preloader" id="preloader" role="status" aria-label="Loading">
+    <div class="tp-loader"></div>
+  </div>
+
+  <a class="skip" href="#top">Skip to menu</a>
+
+  <div data-include="header"></div>
+
+  <main id="top" class="menu-main">
+    <div class="menu-wrap">
+      <h1>V&amp;V Menu</h1>
+      <p class="menu-intro-text">Here&#39;s a list of drinks that we serve.</p>
+
+      <div class="menu-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="q" type="search" placeholder="Search drinks" aria-label="Search drinks" autocomplete="off">
+        <button type="button" class="menu-fbtn" id="fbtn" aria-expanded="false" aria-controls="panel" aria-label="Filters">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+          <span id="badge" hidden></span>
+        </button>
+      </div>
+      <div class="menu-panel" id="panel" hidden>
+        <div class="chips" id="cats" role="group" aria-label="Menu categories"></div>
+        <div class="chips sub" id="groups" role="group" aria-label="Filter by type"></div>
+      </div>
+      <div class="menu-count" id="count" aria-live="polite"></div>
+      <ul class="menu-grid" id="grid"></ul>
+    </div>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <script src="../JS/layout.js"></script>
+  <script src="../JS/script.js"></script>
+</body>
+</html>

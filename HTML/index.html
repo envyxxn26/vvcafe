@@ -5,43 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>V&V Cafe | Your occasion. Your choice. Our craft.</title>
   <meta name="description" content="A mini bar serving specialty coffee and cocktails all day, from open to close.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../CSS/styles.css">
   <noscript><style>.tp-preloader { display: none; }</style></noscript>
 </head>
-<body>
-  <!-- Preloader-->
+<body class="home">
+  <!-- Preloader -->
   <div class="tp-preloader" id="preloader" role="status" aria-label="Loading">
     <div class="tp-loader"></div>
   </div>
 
   <a class="skip" href="#menu">Skip to menu</a>
 
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="V&V Cafe home">
-      <img class="logo" src="../assets/logo.png" alt="V&V Cafe logo" width="44" height="44">
-    </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav id="nav" class="nav">
-      <a href="#top">Home</a>
-      <a href="#menu">Drinks</a>
-      <a href="#testimonials">Testimonials</a>
-      <a href="#visit">Visit</a>
-      <a class="btn btn-small" href="#visit">Book an event</a>
-    </nav>
-  </header>
+  <div data-include="header"></div>
 
   <main id="top">
-    <section class="hero" id="about">
+    <section class="hero">
       <div class="hero-copy">
         <h1>V&V Cafe: A cafe & bar experience, tailored to you.</h1>
         <p class="lead">Whether it's freshly brewed coffee, handcrafted cocktails, or a little of both,
                         we bring a personalized cafe and bar experience to your special occasions and gatherings.</p>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <div class="orb"></div>
+        <div class="orb">
+          <svg class="moon" viewBox="0 0 100 100">
+            <defs>
+              <mask id="moon-cut">
+                <rect width="100" height="100" fill="#fff"/>
+                <circle cx="64" cy="40" r="28" fill="#000"/>
+              </mask>
+            </defs>
+            <g class="moon-shape">
+              <circle cx="46" cy="50" r="31" fill="#7474E3" mask="url(#moon-cut)"/>
+            </g>
+            <path class="star star-1" fill="#7474E3" d="M66 31l1.8 5.2l5.2 1.8l-5.2 1.8l-1.8 5.2l-1.8-5.2l-5.2-1.8l5.2-1.8z"/>
+            <path class="star star-2" fill="#7474E3" d="M80 52l1.1 3.1l3.1 1.1l-3.1 1.1l-1.1 3.1l-1.1-3.1l-3.1-1.1l3.1-1.1z"/>
+            <circle class="star star-3" cx="24" cy="24" r="1.6" fill="#7474E3"/>
+          </svg>
+        </div>
         <div class="cup">
           <div class="cup-body"></div>
           <div class="cup-handle"></div>
@@ -49,18 +49,87 @@
           <div class="steam steam-2"></div>
         </div>
         <div class="cocktail">
-          <div class="cocktail-glass">
-            <div class="cocktail-liquid"></div>
+          <div class="cocktail-vessel">
+            <div class="cocktail-glass">
+              <div class="cocktail-liquid"></div>
+            </div>
+            <svg class="cocktail-outline" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M15 0H85L100 100H0Z"/>
+            </svg>
           </div>
           <div class="cocktail-straw"></div>
-          <div class="cocktail-garnish"></div>
+          <svg class="cocktail-garnish" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <mask id="lemon-slit">
+                <rect width="100" height="100" fill="#fff"/>
+                <path d="M50 50L43 104H57Z" fill="#000"/>
+              </mask>
+            </defs>
+            <g mask="url(#lemon-slit)">
+              <circle cx="50" cy="50" r="48" fill="#F5C518"/>
+              <circle cx="50" cy="50" r="42" fill="#FFF6B0"/>
+              <circle cx="50" cy="50" r="37" fill="#FFE135"/>
+              <g stroke="#FFF6B0" stroke-width="3.5" stroke-linecap="round">
+                <path d="M50 13V87M13 50H87M24 24L76 76M76 24L24 76"/>
+              </g>
+              <circle cx="50" cy="50" r="5" fill="#FFF6B0"/>
+            </g>
+          </svg>
         </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-copy">
+        <h2>About V&amp;V Cafe</h2>
+        <p><strong>V&amp;V Cafe</strong> is a cafe and mobile bar business dedicated to providing quality beverages and creating memorable experiences for its customers. With its physical cafe located in Bataan, the business offers a welcoming environment where customers can enjoy a variety of drinks while spending time with friends, family, and loved ones. V&amp;V Cafe aims to provide not only quality products but also a comfortable and enjoyable experience that encourages customers to relax, connect, and appreciate every moment.</p>
+        <p>In addition to its physical establishment in Bataan, V&amp;V Cafe also provides mobile cafe and bar services for events in Taguig and other locations. Through its customized cart setups, the business brings its beverage services directly to different venues, making them accessible for various occasions and celebrations. Clients can choose from a mobile coffee station, a bar setup, or a combination of both, depending on their event requirements and preferences. This allows V&amp;V Cafe to accommodate different types of gatherings while providing flexible and convenient beverage services.</p>
+      </div>
+      <img class="about-logo" src="../assets/logo.png" alt="V&amp;V Cafe logo" width="400" height="400">
+    </section>
+
+    <section class="section about-more" id="why">
+      <h2>What makes us different</h2>
+      <p>What makes V&amp;V Cafe interesting is that it does not limit its services to just one place or type of event. We want to give customers the freedom to choose what kind of setup they want based on their needs. For example, some clients may prefer to have a coffee cart for their event, while others might want a bar setup or even both. We understand that every occasion is different, so we make sure that our services can adjust to what our customers have in mind.</p>
+      <p>Through V&amp;V Cafe, we hope to make every event more enjoyable by giving guests something they can look forward to. Whether it is a wedding, birthday party, corporate event, or a simple private gathering, we want to be part of those special moments by providing drinks and services that people can enjoy. We also want to continue growing the business and reaching more customers in different locations. At the end of the day, our goal is simple: to bring a cafe and bar experience wherever people need it and make every occasion a little more memorable.</p>
+    </section>
+
+    <section class="section" id="visit">
+      <h2>Come visit us</h2>
+      <div class="visit-grid">
+        <div class="visit-hours">
+          <h3>Hours</h3>
+          <dl class="hours">
+            <div><dt>Mon to Fri</dt><dd>7:00 am to 11:00 pm</dd></div>
+            <div><dt>Saturday</dt><dd>8:00 am to 12:00 am</dd></div>
+            <div><dt>Sunday</dt><dd>8:00 am to 6:00 pm</dd></div>
+          </dl>
+          <p class="small">Coffee and cocktails served all day, every day we're open.</p>
+        </div>
+        <div class="visit-branches">
+          <h3>Find us</h3>
+          <p class="small">Select a branch to see it on the map.</p>
+          <div class="branches">
+            <article class="branch is-active">
+              <button type="button" class="branch-btn" aria-pressed="true" data-map="V&amp;V Cafe, Roxas Street, San Jose, Balanga City, 2100 Bataan">V&amp;V Cafe Bataan Branch</button>
+              <address>Roxas Street,<br>San Jose, Balanga City, 2100 Bataan<br><a href="tel:+639496481165">+63 949 648 1165</a><br><a href="mailto:vvcafeph@gmail.com">vvcafeph@gmail.com</a></address>
+            </article>
+            <article class="branch">
+              <button type="button" class="branch-btn" aria-pressed="false" data-map="PSE Tower, 5th Avenue corner 28th Street, BGC, Taguig City 1634">V&amp;V Cafe Taguig Branch</button>
+              <address>PSE Tower,<br>5th Avenue corner, 28th Street, BGC 1634, Taguig City<br><a href="tel:+639970934589">+63 997 093 4589</a><br><a href="mailto:vvcafeph@gmail.com">vvcafeph@gmail.com</a></address>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="map">
+        <iframe id="branch-map" title="Map showing the selected V&amp;V Cafe branch" src="https://www.google.com/maps?q=V%26V%20Cafe%2C%20Roxas%20Street%2C%20San%20Jose%2C%20Balanga%20City%2C%202100%20Bataan&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <a id="map-link" class="btn btn-small" href="https://www.google.com/maps/search/?api=1&amp;query=V%26V%20Cafe%2C%20Roxas%20Street%2C%20San%20Jose%2C%20Balanga%20City%2C%202100%20Bataan" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
     </section>
 
     <section class="section" id="menu">
       <h2>Our Menu</h2>
-      <p class="menu-intro">Here’s a list of drinks that we serve.</p>
+      <p class="menu-intro">Here&#39;s a list of drinks that we serve.</p>
       <div class="tabs" role="tablist" aria-label="Menu categories">
         <button role="tab" id="tab-cafe" aria-controls="panel-cafe" aria-selected="true" data-tab="cafe">Cafe List</button>
         <button role="tab" id="tab-bar" aria-controls="panel-bar" aria-selected="false" data-tab="bar" tabindex="-1">Bar List</button>
@@ -167,31 +236,11 @@
         </blockquote>
       </figure>
     </section>
-
-    <section class="section" id="visit">
-      <h2>Come by</h2>
-      <div class="visit-grid">
-        <div>
-          <h3>Hours</h3>
-          <dl class="hours">
-            <div><dt>Mon to Fri</dt><dd>7:00 am to 11:00 pm</dd></div>
-            <div><dt>Saturday</dt><dd>8:00 am to 12:00 am</dd></div>
-            <div><dt>Sunday</dt><dd>8:00 am to 6:00 pm</dd></div>
-          </dl>
-          <p class="small">Coffee and cocktails served all day, every day we're open.</p>
-        </div>
-        <div>
-          <h3>Find us</h3>
-          <address>123 Sample Street<br>Your City, 0000<br><a href="tel:+10000000000">+1 000 000 0000</a><br><a href="mailto:hello@tinypour.example">hello@tinypour.example</a></address>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="year">2026</span> V&amp;V Cafe. Please drink responsibly. Must be of legal drinking age to order alcohol.</p>
-  </footer>
+  <div data-include="footer"></div>
 
+  <script src="../JS/layout.js"></script>
   <script src="../JS/script.js"></script>
 </body>
 </html>

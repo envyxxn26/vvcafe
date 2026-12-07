@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="day">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book our Mobile Bar | V&V Cafe</title>
+  <meta name="description" content="Book V&V Cafe's mobile cafe and bar for your wedding, birthday, corporate event or private gathering.">
+  <link rel="stylesheet" href="../CSS/styles.css">
+  <noscript><style>.tp-preloader { display: none; }</style></noscript>
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="tp-preloader" id="preloader" role="status" aria-label="Loading">
+    <div class="tp-loader"></div>
+  </div>
+
+  <a class="skip" href="#booking">Skip to booking form</a>
+
+  <div data-include="header"></div>
+
+  <main id="booking" class="booking">
+    <div class="booking-intro">
+      <h1>Book our Mobile Bar</h1>
+      <p class="lead">Coffee, cocktails and everything in between, served at your venue by V&amp;V Cafe.</p>
+    </div>
+
+    <form id="booking-form" class="booking-form" novalidate>
+      <div class="field">
+        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="err-email">
+        <span class="error" id="err-email"></span>
+      </div>
+
+      <fieldset class="group">
+        <legend>Personal Information</legend>
+        <p class="group-note">We at V&amp;V Cafe would like to know more about you.</p>
+        <div class="fields">
+          <div class="field wide">
+            <label for="fullname">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-describedby="err-fullname">
+            <span class="error" id="err-fullname"></span>
+          </div>
+          <div class="field">
+            <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile">
+            <span class="error" id="err-mobile"></span>
+          </div>
+          <div class="field">
+            <label for="company">Company/Organization <span class="opt">(optional)</span></label>
+            <input type="text" id="company" name="company" autocomplete="organization">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Event Type <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices" role="radiogroup" aria-describedby="err-eventType">
+          <label class="choice"><input type="radio" name="eventType" value="Wedding"> Wedding</label>
+          <label class="choice"><input type="radio" name="eventType" value="Birthday/Debut"> Birthday/Debut</label>
+          <label class="choice"><input type="radio" name="eventType" value="Corporate Event"> Corporate Event</label>
+          <label class="choice"><input type="radio" name="eventType" value="Others"> Others:</label>
+          <input type="text" id="eventOther" name="eventOther" aria-label="Other event type" disabled>
+        </div>
+        <span class="error" id="err-eventType"></span>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Event Details</legend>
+        <div class="fields">
+          <div class="field wide">
+            <label for="eventAddress">Address of event <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="eventAddress" name="eventAddress" autocomplete="street-address" required aria-describedby="err-eventAddress">
+            <span class="error" id="err-eventAddress"></span>
+          </div>
+          <div class="field">
+            <label for="guests">Number of guests <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="guests" name="guests" min="1" step="1" inputmode="numeric" required aria-describedby="err-guests">
+            <span class="error" id="err-guests"></span>
+          </div>
+          <div class="field">
+            <label for="eventDate">Date of Event <span class="req" aria-hidden="true">*</span></label>
+            <input type="date" id="eventDate" name="eventDate" required aria-describedby="err-eventDate">
+            <span class="error" id="err-eventDate"></span>
+          </div>
+          <div class="field">
+            <label for="startTime">Service Start Time <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="startTime" name="startTime" required aria-describedby="err-startTime">
+            <span class="error" id="err-startTime"></span>
+          </div>
+          <div class="field">
+            <label for="duration">Service Duration <span class="req" aria-hidden="true">*</span></label>
+            <select id="duration" name="duration" required aria-describedby="err-duration">
+              <option value="">Select duration</option>
+              <option>2 hours</option>
+              <option>3 hours</option>
+              <option>4 hours</option>
+              <option>5 hours</option>
+              <option>6 hours</option>
+              <option>7 hours</option>
+              <option>8 hours or more</option>
+            </select>
+            <span class="error" id="err-duration"></span>
+          </div>
+          <div class="field">
+            <label for="setupTime">Setup Access Time <span class="req" aria-hidden="true">*</span></label>
+            <input type="time" id="setupTime" name="setupTime" required aria-describedby="err-setupTime">
+            <span class="error" id="err-setupTime"></span>
+          </div>
+          <div class="field wide">
+            <label for="venue">Venue Name &amp; Address <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="venue" name="venue" required aria-describedby="err-venue">
+            <span class="error" id="err-venue"></span>
+          </div>
+          <div class="field wide">
+            <label for="setupArea">Setup Area</label>
+            <input type="text" id="setupArea" name="setupArea" placeholder="e.g. garden, ballroom corner, poolside">
+          </div>
+          <fieldset class="subgroup">
+            <legend>Power &amp; Water Access at venue <span class="req" aria-hidden="true">*</span></legend>
+            <div class="choices" role="radiogroup" aria-describedby="err-utilities">
+              <label class="choice"><input type="radio" name="utilities" value="Power only"> Power only</label>
+              <label class="choice"><input type="radio" name="utilities" value="Water only"> Water only</label>
+              <label class="choice"><input type="radio" name="utilities" value="Both available"> Both available</label>
+              <label class="choice"><input type="radio" name="utilities" value="Neither/Not sure"> Neither/Not sure</label>
+            </div>
+            <span class="error" id="err-utilities"></span>
+          </fieldset>
+        </div>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>What would you like us to serve? <span class="req" aria-hidden="true">*</span></legend>
+        <div class="choices stacked" role="group" aria-describedby="err-service">
+          <label class="choice"><input type="checkbox" name="service" value="Cafe Service"> Cafe Service <span class="opt">(Espresso drinks, iced coffee, and mocktails)</span></label>
+          <label class="choice"><input type="checkbox" name="service" value="Bar Service"> Bar Service <span class="opt">(Cocktails, beer, and wine)</span></label>
+        </div>
+        <span class="error" id="err-service"></span>
+        <div class="field">
+          <label for="flavors">Drinks or flavors you have in mind?</label>
+          <textarea id="flavors" name="flavors" rows="4"></textarea>
+        </div>
+      </fieldset>
+
+      <button class="btn" type="submit">Submit booking request</button>
+      <p class="form-status" id="booking-status" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <div data-include="footer"></div>
+
+  <script src="../JS/layout.js"></script>
+  <script src="../JS/script.js"></script>
+</body>
+</html>
