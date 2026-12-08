@@ -435,6 +435,16 @@
     $('co-tip-row').hidden = !delivery;
     $('co-tip-custom').hidden = form.querySelector('input[name="co-tip"]:checked').value !== 'custom';
 
+    // Cash on Delivery only makes sense when the order is delivered.
+    const cod = $('co-cod');
+    const codInput = cod.querySelector('input');
+    cod.classList.toggle('is-disabled', !delivery);
+    codInput.disabled = !delivery;
+    if (!delivery && codInput.checked) codInput.checked = false;
+
+    const chosen = form.querySelector('input[name="co-payment"]:checked');
+    $('co-card-form').hidden = !(chosen && chosen.hasAttribute('data-card'));
+
     const lines = $('co-lines');
     lines.replaceChildren();
     state.cart.forEach((line) => {
@@ -455,13 +465,64 @@
   }
 
   function openCheckout() {
+    const user = window.vvAuth && window.vvAuth.currentUser();
+    if (!user) {
+      awaitingSignIn = true;
+      $('cart-status').textContent = '';
+      window.vvAuth.openSignIn('Please sign in or create an account to place your order.');
+      return;
+    }
     typeInput(state.mode).checked = true;
     if (!$('co-address').value) $('co-address').value = locationInput.value.trim();
+    if (!$('co-name').value) $('co-name').value = user.name;
     $('co-branch').value = branchSelect.value;
     $('co-status').textContent = '';
     renderCheckout();
     checkout.showModal();
   }
+
+  // After signing in from the checkout prompt, carry on to checkout.
+  let awaitingSignIn = false;
+  document.addEventListener('vv:auth', (e) => {
+    if (awaitingSignIn && e.detail.user && state.cart.length) {
+      awaitingSignIn = false;
+      openCheckout();
+    }
+  });
+  document.addEventListener('close', (e) => {
+    if (e.target.classList && e.target.classList.contains('auth-modal')) awaitingSignIn = false;
+  }, true);
+
+  const digits = (v) => v.replace(/\D/g, '');
+  const luhn = (num) => [...num].reverse().reduce((sum, ch, i) => {
+    let d = Number(ch);
+    if (i % 2) { d *= 2; if (d > 9) d -= 9; }
+    return sum + d;
+  }, 0) % 10 === 0;
+  const cardBrand = (num) => (/^4/.test(num) ? 'Visa'
+    : /^(5[1-5]|222[1-9]|22[3-9]\d|2[3-6]\d\d|27[01]\d|2720)/.test(num) ? 'Mastercard' : '');
+
+  // Returns an error message, or '' when the card details look valid. Card data is never stored.
+  function cardError(method) {
+    const num = digits($('co-card-number').value);
+    const brand = cardBrand(num);
+    if (num.length < 13 || num.length > 19 || !luhn(num)) return ['Please enter a valid card number.', $('co-card-number')];
+    if (method !== 'Credit/Debit Card' && brand !== method) return [`That card number is not a ${method} card.`, $('co-card-number')];
+    if (!$('co-card-name').value.trim()) return ['Please enter the name on the card.', $('co-card-name')];
+    const m = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec($('co-card-expiry').value.trim());
+    const now = new Date();
+    if (!m || new Date(2000 + Number(m[2]), Number(m[1]), 1) <= now) return ['Please enter a valid expiry date (MM/YY).', $('co-card-expiry')];
+    if (!/^\d{3,4}$/.test($('co-card-cvc').value)) return ['Please enter the 3 or 4 digit security code.', $('co-card-cvc')];
+    return ['', null];
+  }
+
+  $('co-card-number').addEventListener('input', (e) => {
+    e.target.value = digits(e.target.value).slice(0, 19).replace(/(.{4})(?=.)/g, '$1 ');
+  });
+  $('co-card-expiry').addEventListener('input', (e) => {
+    const d = digits(e.target.value).slice(0, 4);
+    e.target.value = d.length > 2 ? `${d.slice(0, 2)}/${d.slice(2)}` : d;
+  });
 
   form.addEventListener('change', (e) => {
     $('co-status').textContent = '';
@@ -491,14 +552,27 @@
     const email = $('co-email').value.trim();
     if (email && !EMAIL_PATTERN.test(email)) return fail('Please enter a valid email address.', $('co-email'));
     if (!payment) return fail('Please choose a payment method.');
+    if (payment.value === 'Cash on Delivery' && !delivery) return fail('Cash on Delivery is only available for delivery orders.');
+    if (payment.hasAttribute('data-card')) {
+      const [message, field] = cardError(payment.value);
+      if (message) return fail(message, field);
+    }
+    if (!window.vvAuth.currentUser()) {
+      awaitingSignIn = false;
+      return window.vvAuth.openSignIn('Please sign in or create an account to place your order.');
+    }
 
     const where = delivery
       ? `delivery to ${$('co-address').value.trim()}, ${$('co-city').value.trim()}`
       : `pick-up at ${$('co-branch').value}`;
     locationInput.value = $('co-address').value.trim();
     branchSelect.value = $('co-branch').value;
-    state.confirmation = `Thank you, ${name.split(' ')[0]}! Your order has been placed for ${where}. Total ${peso(subtotal() + tipAmount())}, paid with ${payment.value}.`;
+    const paidWith = payment.hasAttribute('data-card')
+      ? `${payment.value === 'Credit/Debit Card' ? cardBrand(digits($('co-card-number').value)) || 'card' : payment.value} ending ${digits($('co-card-number').value).slice(-4)}`
+      : payment.value;
+    state.confirmation = `Thank you, ${name.split(' ')[0]}! Your order has been placed for ${where}. Total ${peso(subtotal() + tipAmount())}, paid with ${paidWith}.`;
     state.cart = [];
+    form.reset();
     checkout.close();
     renderCart();
   });
