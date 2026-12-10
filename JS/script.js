@@ -23,6 +23,7 @@
   function initMobileNav() {
     const toggle = document.querySelector('.nav-toggle');
     const nav = $('nav');
+    if (!toggle || !nav) return;
 
     const setOpen = (open) => {
       nav.classList.toggle('open', open);
@@ -37,6 +38,7 @@
 
   function initPreloader() {
     const preloader = $('preloader');
+    if (!preloader) return;
     const started = Date.now();
 
     const hide = () => {
@@ -327,6 +329,55 @@
     });
   }
 
+  /* ---------- Homepage: recent events slider ---------- */
+  function initHomeSlider() {
+    const slides = [...document.querySelectorAll('.home .slider figure')];
+    if (!slides.length) return;
+
+    let current = slides.findIndex((slide) => !slide.hidden);
+    if (current < 0) current = 0;
+
+    document.querySelectorAll('.home .slider [data-step]').forEach((button) => {
+      button.addEventListener('click', () => {
+        slides[current].hidden = true;
+        current = (current + Number(button.dataset.step) + slides.length) % slides.length;
+        slides[current].hidden = false;
+      });
+    });
+  }
+
+  /* ---------- Homepage: quote form ---------- */
+  function initQuoteForm() {
+    const form = $('quote');
+    if (!form) return;
+
+    form.elements.date.min = today();
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      const value = (name) => form.elements[name].value.trim();
+      const addons = [...form.querySelectorAll('input[name="addon"]:checked')].map((input) => input.value);
+      const details = [
+        ['Full name', value('name')],
+        ['Contact number', value('phone')],
+        ['Email', value('email') || '-'],
+        ['Event date', value('date') || '-'],
+        ['Setup', value('setup')],
+        ['Event type', value('type')],
+        ['Package', value('package')],
+        ['Add-ons', addons.join(', ') || 'None'],
+        ['Event details', value('details') || '-']
+      ];
+
+      openMailClient(
+        `Event Quote: ${value('name')}`,
+        details.map(([label, text]) => `${label}: ${text}`).join('\n')
+      );
+      form.querySelector('output').textContent = 'Your email app has been opened with the quote details.';
+    });
+  }
+
   /* ---------- Footer inquiry form ---------- */
   function initInquiryForm() {
     const form = $('inquiry-form');
@@ -519,5 +570,7 @@
   initBookingForm();
   initFeedbackForm();
   initGallery();
+  initHomeSlider();
+  initQuoteForm();
   initDrinkMenu();
 })();

@@ -34,8 +34,6 @@
               <li><a href="index.html#top">Home</a></li>
               <li><a href="about.html">About</a></li>
               <li><a href="menu.html">Menu</a></li>
-              <li><a href="ordernow.html">Order Now</a></li>
-              <li><a href="booking.html">Book an Event</a></li>
               <li><a href="about.html#visit">Contact &amp; Hours</a></li>
             </ul>
           </nav>
