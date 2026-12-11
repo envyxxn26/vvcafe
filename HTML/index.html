@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>V&amp;V Cafe | Your occasion. Your choice. Our craft.</title>
-  <meta name="description" content="A cafe and mobile bar serving specialty coffee and cocktails for weddings, birthdays, corporate events and private parties.">
+  <meta name="description"
+    content="A cafe and mobile bar serving specialty coffee and cocktails for weddings, birthdays,
+    corporate events and private parties.">
   <link rel="stylesheet" href="../CSS/styles.css">
   <noscript><style>.tp-preloader { display: none; }</style></noscript>
 </head>
@@ -20,7 +22,7 @@
 
   <main id="top">
     <!-- Hero and animated illustration -->
-    <section class="hero">
+    <section class="hero" id="hero-about" aria-label="Hero and about">
       <div class="hero-copy">
         <h1>Your occasion. Your choice. Our craft.</h1>
         <p class="tag">A cafe and bar experience, tailored to you.</p>
@@ -88,7 +90,8 @@
         </g>
 
         <!-- Coffee cup -->
-        <path d="M398 384 C452 380 452 454 394 456" fill="none" stroke="#f1ebdf" stroke-width="16" stroke-linecap="round"/>
+        <path d="M398 384 C452 380 452 454 394 456" fill="none" stroke="#f1ebdf"
+          stroke-width="16" stroke-linecap="round"/>
         <path d="M280 360 H400 V446 Q400 482 364 482 H316 Q280 482 280 446 Z" fill="#fbf7ef"/>
         <path d="M382 362 H400 V446 Q400 482 364 482 H346 Q376 470 382 440 Z" fill="#2a1640" opacity=".1"/>
         <path d="M290 372 H302 V462 Q290 458 290 440 Z" fill="#fff" opacity=".9"/>
@@ -108,86 +111,311 @@
         <g clip-path="url(#inside)">
           <g class="liquid">
             <rect x="460" y="334" width="100" height="150" fill="url(#tq)"/>
-            <ellipse cx="510" cy="334" rx="44" ry="4.5" fill="#fff0b8" opacity=".75"/>
+            <ellipse cx="510" cy="334" rx="44" ry="4.5" fill="#ffd36b" opacity=".75"/>
           </g>
         </g>
         <path d="M460 330 H560 L548 470 Q547 482 535 482 H485 Q473 482 472 470 Z"
-          fill="#fff" fill-opacity=".07" stroke="#f6ecd9" stroke-opacity=".6"
+          fill="#fff" fill-opacity=".07" stroke="#f1ebdf" stroke-opacity=".6"
           stroke-width="3" stroke-linejoin="round"/>
-        <path d="M474 466 H546" stroke="#f6ecd9" stroke-opacity=".35" stroke-width="2"/>
+        <path d="M474 466 H546" stroke="#f1ebdf" stroke-opacity=".35" stroke-width="2"/>
         <path d="M472 342 L478 452" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
 
         <!-- Lime garnish -->
         <g transform="translate(546,328)">
-          <circle r="23" fill="#7fae3a"/>
-          <circle r="18.5" fill="#dcebaa"/>
-          <g stroke="#7fae3a" stroke-width="2" stroke-linecap="round">
+          <circle r="23" fill="#ffd36b"/>
+          <circle r="18.5" fill="#fff"/>
+          <g stroke="#ffd36b" stroke-width="2" stroke-linecap="round">
             <line x1="-17" y1="0" x2="17" y2="0"/>
             <line x1="0" y1="-17" x2="0" y2="17"/>
             <line x1="-12" y1="-12" x2="12" y2="12"/>
             <line x1="-12" y1="12" x2="12" y2="-12"/>
           </g>
-          <circle r="3" fill="#c5dc82"/>
+          <circle r="3" fill="#fff"/>
         </g>
       </svg>
     </section>
 
     <!-- Event categories -->
-    <section class="occasions" id="occasions">
+    <section class="occasions" id="events" aria-label="Events">
       <h2>Pick your kind of party</h2>
       <p>Tell us the occasion and we'll shape the bar around it.</p>
       <div class="cards">
-        <article><div class="photo">Your photo</div><h3>Weddings</h3><p>A toast for the couple and drinks that carry the reception into the night.</p><a href="booking.html">Plan this event</a></article>
-        <article><div class="photo">Your photo</div><h3>Birthdays</h3><p>A drink list built around the celebrant, with zero-proof choices for everyone else.</p><a href="booking.html">Plan this event</a></article>
-        <article><div class="photo">Your photo</div><h3>Private Parties</h3><p>Reunions, anniversaries and house parties, with the bar set up where you gather.</p><a href="booking.html">Plan this event</a></article>
-        <article><div class="photo">Your photo</div><h3>Corporate Events</h3><p>Launches, mixers and year-end parties, with quick service for a busy room.</p><a href="booking.html">Plan this event</a></article>
+        <article>
+          <div class="photo">Your photo</div>
+          <h3>Weddings</h3>
+          <p>Signature mocktails &amp; cocktails for everybody in the reception to create an experience that brings people together, and makes your wedding more memorable.</p>
+          <a href="booking.html">Plan this event</a>
+        </article>
+        <article>
+          <div class="photo">Your photo</div>
+          <h3>Birthdays &amp; Debuts</h3>
+          <p>A variety of drinks for everyone to enjoy, creating a fun experience that brings guests together and makes your celebration even more memorable.</p>
+          <a href="booking.html">Plan this event</a>
+        </article>
+        <article>
+          <div class="photo">Your photo</div>
+          <h3>Private Parties</h3>
+          <p>A variety of drinks for everyone to enjoy at reunions, house parties, intimate gatherings, and private celebrations, adding a fun and personal touch that makes every occasion more memorable.</p>
+          <a href="booking.html">Plan this event</a>
+        </article>
+        <article>
+          <div class="photo">Your photo</div>
+          <h3>Corporate Events</h3>
+          <p>A variety of drinks for everyone to enjoy at company parties, product launches, team buildings, and corporate gatherings, creating a welcoming experience that encourages connections and leaves a lasting impression.</p>
+          <a href="booking.html">Plan this event</a>
+        </article>
       </div>
     </section>
 
     <!-- Menu -->
-    <section class="packages faq" id="menu">
+    <section class="home-menu vv-board" id="menu" aria-label="Menu">
+      <span class="menu-orn" aria-hidden="true">◆ ◆ ◆</span>
       <h2>Our menu</h2>
-      <details><summary>Coffee (hot / cold)</summary><ul><li>Americano ₱85 / ₱100</li><li>Cafe Latte ₱100 / ₱120</li><li>Cappuccino ₱100 / ₱120</li><li>Salted Caramel ₱110 / ₱130</li><li>Cafe Mocha ₱110 / ₱130</li><li>Spanish Latte ₱110 / ₱130</li></ul></details>
-      <details><summary>Non-Coffee</summary><ul><li>Matcha Latte ₱110 hot / ₱130 cold</li><li>Oreo Matcha ₱130 cold</li><li>Strawberry Matcha ₱130 cold</li><li>Strawberry Latte ₱130 cold</li></ul></details>
-      <details><summary>Classic Cocktails</summary><ul><li>Bela Luna</li><li>Amaretto Sour</li><li>Margarito</li><li>White Russian</li><li>Black Russian</li><li>Mudslide</li><li>Mai Tai</li></ul></details>
-      <details><summary>Signature Cocktails</summary><ul><li>Taguig Sunset</li><li>Rainbow Paradise</li><li>Lago Verde</li><li>Laguna Punch</li><li>Gewang</li><li>Basag</li><li>V&amp;V Slammer</li></ul></details>
-      <details><summary>V&amp;V Shooters</summary><ul><li>B52</li><li>Blowjob</li><li>4th of July</li><li>AMF</li><li>Tequila Shot</li><li>Flaming</li><li>Ferrari</li></ul></details>
-      <details><summary>Milk Tea</summary><ul><li>V&amp;V Classic Thai</li><li>Premium Taro</li><li>Red Velvet</li><li>Matcha</li><li>Okinawa</li><li>Brown Sugar</li></ul></details>
-      <details><summary>Fruit Tea</summary><ul><li>Lychee</li><li>Strawberry</li><li>Wintermelon</li><li>Yakult</li><li>Strawberry Yakult</li><li>Lychee Yakult</li></ul></details>
-      <details><summary>Korean Specials</summary><ul><li>Yogurt Soju</li><li>Korean Screwdriver</li><li>Cojinganmek</li><li>Ujjujju Melony</li><li>Energizer</li><li>Soju Coffee</li><li>Pineapple Soju</li><li>Soju Margarita</li><li>Korean Fruit Punch</li></ul></details>
+      <p class="menu-intro">From your first coffee to the last toast, find a drink for every kind of moment.</p>
+      <input type="radio" name="menu-page" id="menu-page-0" class="menu-radio" checked aria-label="Coffee (hot or cold)">
+      <input type="radio" name="menu-page" id="menu-page-1" class="menu-radio" aria-label="Non-Coffee">
+      <input type="radio" name="menu-page" id="menu-page-2" class="menu-radio" aria-label="Milk Tea">
+      <input type="radio" name="menu-page" id="menu-page-3" class="menu-radio" aria-label="Fruit Tea">
+      <input type="radio" name="menu-page" id="menu-page-4" class="menu-radio" aria-label="Classic Cocktails">
+      <input type="radio" name="menu-page" id="menu-page-5" class="menu-radio" aria-label="Signature Cocktails">
+      <input type="radio" name="menu-page" id="menu-page-6" class="menu-radio" aria-label="V&amp;V Shooters">
+      <input type="radio" name="menu-page" id="menu-page-7" class="menu-radio" aria-label="Korean Specials">
+
+      <div class="menu-panels">
+        <article class="menu-panel" id="menu-panel-0" aria-labelledby="menu-heading-0">
+          <header>
+            <span class="menu-group">Café</span>
+            <span class="menu-number" aria-hidden="true">01</span>
+            <h3 id="menu-heading-0">Coffee (hot / cold)</h3>
+            <span class="menu-count">6 drinks</span>
+          </header>
+          <ul>
+            <li class="priced"><span class="menu-name">Americano</span><span class="menu-price">₱85 / ₱100</span></li>
+            <li class="priced"><span class="menu-name">Cafe Latte</span><span class="menu-price">₱100 / ₱120</span></li>
+            <li class="priced"><span class="menu-name">Cappuccino</span><span class="menu-price">₱100 / ₱120</span></li>
+            <li class="priced"><span class="menu-name">Salted Caramel</span><span class="menu-price">₱110 / ₱130</span></li>
+            <li class="priced"><span class="menu-name">Cafe Mocha</span><span class="menu-price">₱110 / ₱130</span></li>
+            <li class="priced"><span class="menu-name">Spanish Latte</span><span class="menu-price">₱110 / ₱130</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-7" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>01</b> / 08</span>
+            <label for="menu-page-1" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-1" aria-labelledby="menu-heading-1">
+          <header>
+            <span class="menu-group">Café</span>
+            <span class="menu-number" aria-hidden="true">02</span>
+            <h3 id="menu-heading-1">Non-Coffee</h3>
+            <span class="menu-count">4 drinks</span>
+          </header>
+          <ul>
+            <li class="priced"><span class="menu-name">Matcha Latte</span><span class="menu-price">₱110 hot / ₱130 cold</span></li>
+            <li class="priced"><span class="menu-name">Oreo Matcha</span><span class="menu-price">₱130 cold</span></li>
+            <li class="priced"><span class="menu-name">Strawberry Matcha</span><span class="menu-price">₱130 cold</span></li>
+            <li class="priced"><span class="menu-name">Strawberry Latte</span><span class="menu-price">₱130 cold</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-0" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>02</b> / 08</span>
+            <label for="menu-page-2" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-2" aria-labelledby="menu-heading-2">
+          <header>
+            <span class="menu-group">Café</span>
+            <span class="menu-number" aria-hidden="true">03</span>
+            <h3 id="menu-heading-2">Milk Tea</h3>
+            <span class="menu-count">6 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">V&amp;V Classic Thai</span></li>
+            <li><span class="menu-name">Premium Taro</span></li>
+            <li><span class="menu-name">Red Velvet</span></li>
+            <li><span class="menu-name">Matcha</span></li>
+            <li><span class="menu-name">Okinawa</span></li>
+            <li><span class="menu-name">Brown Sugar</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-1" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>03</b> / 08</span>
+            <label for="menu-page-3" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-3" aria-labelledby="menu-heading-3">
+          <header>
+            <span class="menu-group">Café</span>
+            <span class="menu-number" aria-hidden="true">04</span>
+            <h3 id="menu-heading-3">Fruit Tea</h3>
+            <span class="menu-count">6 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">Lychee</span></li>
+            <li><span class="menu-name">Strawberry</span></li>
+            <li><span class="menu-name">Wintermelon</span></li>
+            <li><span class="menu-name">Yakult</span></li>
+            <li><span class="menu-name">Strawberry Yakult</span></li>
+            <li><span class="menu-name">Lychee Yakult</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-2" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>04</b> / 08</span>
+            <label for="menu-page-4" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-4" aria-labelledby="menu-heading-4">
+          <header>
+            <span class="menu-group">Bar</span>
+            <span class="menu-number" aria-hidden="true">05</span>
+            <h3 id="menu-heading-4">Classic Cocktails</h3>
+            <span class="menu-count">7 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">Bela Luna</span></li>
+            <li><span class="menu-name">Amaretto Sour</span></li>
+            <li><span class="menu-name">Margarito</span></li>
+            <li><span class="menu-name">White Russian</span></li>
+            <li><span class="menu-name">Black Russian</span></li>
+            <li><span class="menu-name">Mudslide</span></li>
+            <li><span class="menu-name">Mai Tai</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-3" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>05</b> / 08</span>
+            <label for="menu-page-5" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-5" aria-labelledby="menu-heading-5">
+          <header>
+            <span class="menu-group">Bar</span>
+            <span class="menu-number" aria-hidden="true">06</span>
+            <h3 id="menu-heading-5">Signature Cocktails</h3>
+            <span class="menu-count">7 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">Taguig Sunset</span></li>
+            <li><span class="menu-name">Rainbow Paradise</span></li>
+            <li><span class="menu-name">Lago Verde</span></li>
+            <li><span class="menu-name">Laguna Punch</span></li>
+            <li><span class="menu-name">Gewang</span></li>
+            <li><span class="menu-name">Basag</span></li>
+            <li><span class="menu-name">V&amp;V Slammer</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-4" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>06</b> / 08</span>
+            <label for="menu-page-6" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-6" aria-labelledby="menu-heading-6">
+          <header>
+            <span class="menu-group">Bar</span>
+            <span class="menu-number" aria-hidden="true">07</span>
+            <h3 id="menu-heading-6">V&amp;V Shooters</h3>
+            <span class="menu-count">7 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">B52</span></li>
+            <li><span class="menu-name">Blowjob</span></li>
+            <li><span class="menu-name">4th of July</span></li>
+            <li><span class="menu-name">AMF</span></li>
+            <li><span class="menu-name">Tequila Shot</span></li>
+            <li><span class="menu-name">Flaming</span></li>
+            <li><span class="menu-name">Ferrari</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-5" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>07</b> / 08</span>
+            <label for="menu-page-7" aria-label="Next category">›</label>
+          </footer>
+        </article>
+        <article class="menu-panel" id="menu-panel-7" aria-labelledby="menu-heading-7">
+          <header>
+            <span class="menu-group">Bar</span>
+            <span class="menu-number" aria-hidden="true">08</span>
+            <h3 id="menu-heading-7">Korean Specials</h3>
+            <span class="menu-count">9 drinks</span>
+          </header>
+          <ul>
+            <li><span class="menu-name">Yogurt Soju</span></li>
+            <li><span class="menu-name">Korean Screwdriver</span></li>
+            <li><span class="menu-name">Cojinganmek</span></li>
+            <li><span class="menu-name">Ujjujju Melony</span></li>
+            <li><span class="menu-name">Energizer</span></li>
+            <li><span class="menu-name">Soju Coffee</span></li>
+            <li><span class="menu-name">Pineapple Soju</span></li>
+            <li><span class="menu-name">Soju Margarita</span></li>
+            <li><span class="menu-name">Korean Fruit Punch</span></li>
+          </ul>
+          <footer class="menu-pager">
+            <label for="menu-page-6" aria-label="Previous category">‹</label>
+            <span class="menu-page"><b>08</b> / 08</span>
+            <label for="menu-page-0" aria-label="Next category">›</label>
+          </footer>
+        </article>
+      </div>
     </section>
 
     <!-- Package cards -->
-    <section class="packages" id="packages">
+    <section class="packages" id="price-list" aria-label="Price list">
       <h2>Packages by guest count</h2>
       <ul><li>Customizable setups</li><li>Coffee and cocktails</li><li>Brought to your venue</li></ul>
       <div class="cards">
-        <article class="plan"><h3>50 guests</h3><b>₱ 00,000</b><p>Number of bartenders</p><a href="booking.html">Ask about this package</a></article>
-        <article class="plan"><h3>75 guests</h3><b>₱ 00,000</b><p>Number of bartenders</p><a href="booking.html">Ask about this package</a></article>
-        <article class="plan pick"><span>Recommended</span><h3>100 guests</h3><b>₱ 00,000</b><p>Number of bartenders</p><a href="booking.html">Ask about this package</a></article>
-        <article class="plan"><h3>150 guests</h3><b>₱ 00,000</b><p>Number of bartenders</p><a href="booking.html">Ask about this package</a></article>
-        <article class="plan"><h3>200 guests</h3><b>₱ 00,000</b><p>Number of bartenders</p><a href="booking.html">Ask about this package</a></article>
+        <article class="plan">
+          <h3>50 guests</h3><b>₱ 00,000</b>
+          <p>Number of bartenders</p><a href="booking.html">Ask about this package</a>
+        </article>
+        <article class="plan">
+          <h3>75 guests</h3><b>₱ 00,000</b>
+          <p>Number of bartenders</p><a href="booking.html">Ask about this package</a>
+        </article>
+        <article class="plan pick">
+          <span>Recommended</span><h3>100 guests</h3><b>₱ 00,000</b>
+          <p>Number of bartenders</p><a href="booking.html">Ask about this package</a>
+        </article>
+        <article class="plan">
+          <h3>150 guests</h3><b>₱ 00,000</b>
+          <p>Number of bartenders</p><a href="booking.html">Ask about this package</a>
+        </article>
+        <article class="plan">
+          <h3>200 guests</h3><b>₱ 00,000</b>
+          <p>Number of bartenders</p><a href="booking.html">Ask about this package</a>
+        </article>
       </div>
     </section>
 
     <!-- Optional extras -->
-    <section class="addons">
+    <section class="addons" id="extra-service" aria-label="Extra services">
       <h2>Add something extra</h2>
       <div class="cards">
-        <article class="addon"><div class="photo">Your photo</div><h3>Flaming shots</h3><p>A short fire show with every round.</p></article>
-        <article class="addon"><div class="photo">Your photo</div><h3>Roving bartender</h3><p>Drinks poured right where your guests are.</p></article>
-        <article class="addon"><div class="photo">Your photo</div><h3>Photo booth</h3><p>Prints your guests can take home.</p></article>
-        <article class="addon"><div class="photo">Your photo</div><h3>Syringe shots</h3><p>Small, colorful shots for the daring.</p></article>
-        <article class="addon"><div class="photo">Your photo</div><h3>Beer pong</h3><p>A table, cups and some friendly rivalry.</p></article>
+        <article class="addon">
+          <div class="photo">Your photo</div><h3>Flaming shots</h3>
+          <p>A short fire show with every round.</p>
+        </article>
+        <article class="addon">
+          <div class="photo">Your photo</div><h3>Roving bartender</h3>
+          <p>Drinks poured right where your guests are.</p>
+        </article>
+        <article class="addon">
+          <div class="photo">Your photo</div><h3>Photo booth</h3>
+          <p>Prints your guests can take home.</p>
+        </article>
+        <article class="addon">
+          <div class="photo">Your photo</div><h3>Syringe shots</h3>
+          <p>Small, colorful shots for the daring.</p>
+        </article>
+        <article class="addon">
+          <div class="photo">Your photo</div><h3>Beer pong</h3>
+          <p>A table, cups and some friendly rivalry.</p>
+        </article>
       </div>
       <div class="actions">
-        <a class="btn" href="booking.html">Build your bar</a>
-        <a class="btn btn-ghost" href="#packages">View packages</a>
       </div>
     </section>
 
     <!-- Recent event carousel -->
-    <section class="addons events" id="events">
+    <section class="addons events" id="gallery" aria-label="Gallery">
       <h2>From our recent events</h2>
       <div class="slider" aria-label="Recent events">
         <figure><div class="photo">Event photo 1</div><figcaption>Event title 1</figcaption></figure>
@@ -201,7 +429,7 @@
     </section>
 
     <!-- Customer review -->
-    <section class="occasions">
+    <section class="occasions" id="testimonial" aria-label="Testimonial">
       <h2>What our customer says</h2>
       <div class="cards reviews">
         <article class="review">
@@ -215,19 +443,40 @@
       </div>
     </section>
 
-    <!-- About and FAQ -->
-    <section class="packages faq" id="about">
+    <section class="vv-min" id="faqs" aria-label="FAQs">
       <h2>Frequently Asked Questions about V&amp;V Cafe</h2>
-      <p>V&amp;V Cafe is a cafe and mobile bar business dedicated to quality beverages and memorable experiences. Visit our cafe in Balanga City, Bataan, or book our mobile services for events in Taguig and other locations.</p>
-      <details open><summary>What does a mobile bar do?</summary><p>We set up a bar at your venue and serve drinks during your event.</p></details>
-      <details><summary>How much does it cost?</summary><p>It depends on your guest count and add-ons. See our packages or ask for a quote.</p></details>
-      <details><summary>What's in a package?</summary><p>Setups are customized to your event. Ask us for a quote with the inclusions.</p></details>
-      <details><summary>Which areas do you cover?</summary><p>Taguig and other locations. Our physical cafe is in Balanga City, Bataan.</p></details>
-      <details><summary>Which events do you serve?</summary><p>Weddings, birthday parties, corporate events and private gatherings.</p></details>
-      <details><summary>How do I book?</summary><p>Send the form with your date and details, and we'll get back to you.</p></details>
+      <p class="vv-min-lead">V&amp;V Cafe is a cafe and mobile bar business dedicated to quality beverages and memorable experiences.
+        Visit our cafe in Balanga City, Bataan, or book our mobile services for events in Taguig and other locations.</p>
+
+      <div class="vv-min-list">
+        <details name="faq" open>
+          <summary>What does a mobile bar do?</summary>
+          <p>We set up a bar at your venue and serve drinks during your event.</p>
+        </details>
+        <details name="faq">
+          <summary>How much does it cost?</summary>
+          <p>It depends on your guest count and add-ons. See our packages or ask for a quote.</p>
+        </details>
+        <details name="faq">
+          <summary>What's in a package?</summary>
+          <p>Setups are customized to your event. Ask us for a quote with the inclusions.</p>
+        </details>
+        <details name="faq">
+          <summary>Which areas do you cover?</summary>
+          <p>Taguig and other locations. Our physical cafe is in Balanga City, Bataan.</p>
+        </details>
+        <details name="faq">
+          <summary>Which events do you serve?</summary>
+          <p>Weddings, birthday parties, corporate events and private gatherings.</p>
+        </details>
+        <details name="faq">
+          <summary>How do I book?</summary>
+          <p>Send the form with your date and details, and we'll get back to you.</p>
+        </details>
+      </div>
     </section>
 
-    <section class="feedback-cta" aria-labelledby="feedback-cta-title">
+    <section class="feedback-cta" id="feedback" aria-label="Feedback" aria-labelledby="feedback-cta-title">
       <h2 id="feedback-cta-title">Had a great experience?</h2>
       <p>We'd love to hear from you.</p>
       <a class="btn" href="feedback.html">Give us a review</a>

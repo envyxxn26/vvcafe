@@ -20,14 +20,19 @@
   <main id="top" class="menu-main order-main">
     <div class="menu-wrap order-wrap">
       <h1>Order Now</h1>
-      <p class="menu-intro-text">Pick your drinks and we&#39;ll get them ready. Alcoholic drinks are served by the pint.</p>
+      <p class="menu-intro-text">Pick your drinks and we&#39;ll get them ready. Alcoholic drinks are served by
+        the pint.</p>
 
       <div class="order-top">
           <section class="order-panel" aria-label="Order details">
             <div class="order-location-bar">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/>
+                <circle cx="12" cy="10" r="2.5"/>
+              </svg>
               <label class="sr-only" for="delivery-location">Delivery location</label>
-              <input id="delivery-location" type="text" placeholder="Set delivery location" autocomplete="street-address">
+              <input id="delivery-location" type="text" placeholder="Set delivery location"
+                autocomplete="street-address">
               <label class="sr-only" for="pickup-branch">Pick-up branch</label>
               <select id="pickup-branch" hidden>
                 <option value="V&amp;V Cafe Bataan Branch">Pick-up at V&amp;V Cafe Bataan Branch</option>
@@ -35,14 +40,17 @@
               </select>
             </div>
             <div class="order-mode" role="group" aria-label="Order type">
-              <button type="button" class="order-mode-btn" data-order-mode="delivery" aria-pressed="true">Delivery</button>
-              <button type="button" class="order-mode-btn" data-order-mode="pickup" aria-pressed="false">Pick-up</button>
+              <button type="button" class="order-mode-btn" data-order-mode="delivery"
+                aria-pressed="true">Delivery</button>
+              <button type="button" class="order-mode-btn" data-order-mode="pickup"
+                aria-pressed="false">Pick-up</button>
             </div>
           </section>
 
           <div class="menu-search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <input id="order-search" type="search" placeholder="Search drinks" aria-label="Search drinks" autocomplete="off">
+            <input id="order-search" type="search" placeholder="Search drinks" aria-label="Search drinks"
+              autocomplete="off">
           </div>
       </div>
 
@@ -135,15 +143,22 @@
       <fieldset class="pm-field">
         <legend>Order Type</legend>
         <div class="pm-choices">
-          <label class="pm-choice"><input type="radio" name="co-type" value="delivery" checked><span class="pm-choice-text"><strong>Delivery</strong></span></label>
-          <label class="pm-choice"><input type="radio" name="co-type" value="pickup"><span class="pm-choice-text"><strong>Pick-up</strong></span></label>
+          <label class="pm-choice">
+            <input type="radio" name="co-type" value="delivery" checked><span
+              class="pm-choice-text"><strong>Delivery</strong></span>
+          </label>
+          <label class="pm-choice">
+            <input type="radio" name="co-type" value="pickup"><span
+              class="pm-choice-text"><strong>Pick-up</strong></span>
+          </label>
         </div>
       </fieldset>
 
       <fieldset class="pm-field" id="co-delivery">
         <legend>Delivery Address</legend>
         <label class="sr-only" for="co-address">Street address</label>
-        <input class="co-input" id="co-address" type="text" placeholder="House no., street, barangay" autocomplete="street-address">
+        <input class="co-input" id="co-address" type="text" placeholder="House no., street, barangay"
+          autocomplete="street-address">
         <div class="co-grid">
           <div>
             <label class="sr-only" for="co-city">City</label>
@@ -184,14 +199,30 @@
       <fieldset class="pm-field" id="co-tip-wrap">
         <legend>Tip Your Rider</legend>
         <div class="pm-choices" id="co-tips">
-          <label class="pm-choice"><input type="radio" name="co-tip" value="0" checked><span class="pm-choice-text"><strong>None</strong></span></label>
-          <label class="pm-choice"><input type="radio" name="co-tip" value="20"><span class="pm-choice-text"><strong>₱20</strong></span></label>
-          <label class="pm-choice"><input type="radio" name="co-tip" value="50"><span class="pm-choice-text"><strong>₱50</strong></span></label>
-          <label class="pm-choice"><input type="radio" name="co-tip" value="100"><span class="pm-choice-text"><strong>₱100</strong></span></label>
-          <label class="pm-choice"><input type="radio" name="co-tip" value="custom"><span class="pm-choice-text"><strong>Other</strong></span></label>
+          <label class="pm-choice">
+            <input type="radio" name="co-tip" value="0" checked><span
+              class="pm-choice-text"><strong>None</strong></span>
+          </label>
+          <label class="pm-choice">
+            <input type="radio" name="co-tip" value="20"><span
+              class="pm-choice-text"><strong>₱20</strong></span>
+          </label>
+          <label class="pm-choice">
+            <input type="radio" name="co-tip" value="50"><span
+              class="pm-choice-text"><strong>₱50</strong></span>
+          </label>
+          <label class="pm-choice">
+            <input type="radio" name="co-tip" value="100"><span
+              class="pm-choice-text"><strong>₱100</strong></span>
+          </label>
+          <label class="pm-choice">
+            <input type="radio" name="co-tip" value="custom"><span
+              class="pm-choice-text"><strong>Other</strong></span>
+          </label>
         </div>
         <label class="sr-only" for="co-tip-custom">Custom tip amount in pesos</label>
-        <input class="co-input" id="co-tip-custom" type="number" min="0" max="5000" step="1" inputmode="numeric" placeholder="Enter tip amount (₱)" hidden>
+        <input class="co-input" id="co-tip-custom" type="number" min="0" max="5000" step="1"
+          inputmode="numeric" placeholder="Enter tip amount (₱)" hidden>
       </fieldset>
 
       <fieldset class="pm-field">
@@ -214,25 +245,32 @@
           <label class="pay-option">
             <span class="pay-brand">
               <span class="pay-logo pay-logo-card" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M7 15h4"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <rect x="2.5" y="5" width="19" height="14" rx="2.5"/>
+                  <path d="M2.5 10h19M7 15h4"/>
+                </svg>
               </span>
               <span class="pay-name">Add credit/debit card</span>
             </span>
-            <input value="Credit/Debit Card" name="co-payment" type="radio" data-card aria-label="Add credit or debit card">
+            <input value="Credit/Debit Card" name="co-payment" type="radio" data-card
+              aria-label="Add credit or debit card">
           </label>
           <div class="pay-card-form" id="co-card-form" hidden>
             <label class="sr-only" for="co-card-number">Card number</label>
-            <input class="co-input" id="co-card-number" type="text" inputmode="numeric" placeholder="Card number" autocomplete="cc-number" maxlength="23">
+            <input class="co-input" id="co-card-number" type="text" inputmode="numeric"
+              placeholder="Card number" autocomplete="cc-number" maxlength="23">
             <label class="sr-only" for="co-card-name">Name on card</label>
             <input class="co-input" id="co-card-name" type="text" placeholder="Name on card" autocomplete="cc-name">
             <div class="co-grid">
               <div>
                 <label class="sr-only" for="co-card-expiry">Expiry date</label>
-                <input class="co-input" id="co-card-expiry" type="text" inputmode="numeric" placeholder="MM/YY" autocomplete="cc-exp" maxlength="5">
+                <input class="co-input" id="co-card-expiry" type="text" inputmode="numeric"
+                  placeholder="MM/YY" autocomplete="cc-exp" maxlength="5">
               </div>
               <div>
                 <label class="sr-only" for="co-card-cvc">Security code</label>
-                <input class="co-input" id="co-card-cvc" type="password" inputmode="numeric" placeholder="CVC" autocomplete="cc-csc" maxlength="4">
+                <input class="co-input" id="co-card-cvc" type="password" inputmode="numeric"
+                  placeholder="CVC" autocomplete="cc-csc" maxlength="4">
               </div>
             </div>
           </div>
@@ -246,7 +284,11 @@
           <label class="pay-option" id="co-cod">
             <span class="pay-brand">
               <span class="pay-logo pay-logo-cash" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 9v.01M18 15v.01"/></svg>
+                <svg viewBox="0 0 24 24">
+                  <rect x="2.5" y="6" width="19" height="12" rx="2"/>
+                  <circle cx="12" cy="12" r="2.5"/>
+                  <path d="M6 9v.01M18 15v.01"/>
+                </svg>
               </span>
               <span class="pay-name">Cash on Delivery<small>Delivery orders only</small></span>
             </span>
@@ -280,7 +322,20 @@
           </span>
           <span class="pay-right">
             <span class="pay-new">Place Order · <span id="co-pay-total"></span></span>
-            <svg viewBox="0 0 451.846 451.847" height="512" width="512" xmlns="http://www.w3.org/2000/svg" class="pay-arrow" aria-hidden="true"><path fill="#cfcfcf" d="M345.441 248.292L151.154 442.573c-12.359 12.365-32.397 12.365-44.75 0-12.354-12.354-12.354-32.391 0-44.744L278.318 225.92 106.409 54.017c-12.354-12.359-12.354-32.394 0-44.748 12.354-12.359 32.391-12.359 44.75 0l194.287 194.284c6.177 6.18 9.262 14.271 9.262 22.366 0 8.099-3.091 16.196-9.267 22.373z"></path></svg>
+            <svg viewBox="0 0 451.846 451.847" height="512" width="512"
+              xmlns="http://www.w3.org/2000/svg" class="pay-arrow" aria-hidden="true">
+              <path fill="var(--latte)"
+                d="M345.441 248.292
+                  L151.154 442.573
+                  c-12.359 12.365-32.397 12.365-44.75 0
+                  -12.354-12.354-12.354-32.391 0-44.744
+                  L278.318 225.92 106.409 54.017
+                  c-12.354-12.359-12.354-32.394 0-44.748
+                  12.354-12.359 32.391-12.359 44.75 0
+                  l194.287 194.284
+                  c6.177 6.18 9.262 14.271 9.262 22.366
+                  0 8.099-3.091 16.196-9.267 22.373z"/>
+            </svg>
           </span>
         </span>
       </button>

@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book our Mobile Bar | V&V Cafe</title>
-  <meta name="description" content="Book V&V Cafe's mobile cafe and bar for your wedding, birthday, corporate event or private gathering.">
+  <meta name="description"
+    content="Book V&V Cafe's mobile cafe and bar for your wedding, birthday, corporate event or private gathering.">
   <link rel="stylesheet" href="../CSS/styles.css">
   <noscript><style>.tp-preloader { display: none; }</style></noscript>
 </head>
@@ -37,12 +38,14 @@
         <div class="fields">
           <div class="field wide">
             <label for="fullname">Full Name <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-describedby="err-fullname">
+            <input type="text" id="fullname" name="fullname" autocomplete="name" required
+              aria-describedby="err-fullname">
             <span class="error" id="err-fullname"></span>
           </div>
           <div class="field">
             <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile">
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required
+              aria-describedby="err-mobile">
             <span class="error" id="err-mobile"></span>
           </div>
           <div class="field">
@@ -69,12 +72,14 @@
         <div class="fields">
           <div class="field wide">
             <label for="eventAddress">Address of event <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="eventAddress" name="eventAddress" autocomplete="street-address" required aria-describedby="err-eventAddress">
+            <input type="text" id="eventAddress" name="eventAddress" autocomplete="street-address" required
+              aria-describedby="err-eventAddress">
             <span class="error" id="err-eventAddress"></span>
           </div>
           <div class="field">
             <label for="guests">Number of guests <span class="req" aria-hidden="true">*</span></label>
-            <input type="number" id="guests" name="guests" min="1" step="1" inputmode="numeric" required aria-describedby="err-guests">
+            <input type="number" id="guests" name="guests" min="1" step="1" inputmode="numeric" required
+              aria-describedby="err-guests">
             <span class="error" id="err-guests"></span>
           </div>
           <div class="field">
@@ -121,7 +126,9 @@
               <label class="choice"><input type="radio" name="utilities" value="Power only"> Power only</label>
               <label class="choice"><input type="radio" name="utilities" value="Water only"> Water only</label>
               <label class="choice"><input type="radio" name="utilities" value="Both available"> Both available</label>
-              <label class="choice"><input type="radio" name="utilities" value="Neither/Not sure"> Neither/Not sure</label>
+              <label class="choice">
+                <input type="radio" name="utilities" value="Neither/Not sure"> Neither/Not sure
+              </label>
             </div>
             <span class="error" id="err-utilities"></span>
           </fieldset>
@@ -131,8 +138,14 @@
       <fieldset class="group">
         <legend>What would you like us to serve? <span class="req" aria-hidden="true">*</span></legend>
         <div class="choices stacked" role="group" aria-describedby="err-service">
-          <label class="choice"><input type="checkbox" name="service" value="Cafe Service"> Cafe Service <span class="opt">(Espresso drinks, iced coffee, and mocktails)</span></label>
-          <label class="choice"><input type="checkbox" name="service" value="Bar Service"> Bar Service <span class="opt">(Cocktails, beer, and wine)</span></label>
+          <label class="choice">
+            <input type="checkbox" name="service" value="Cafe Service"> Cafe Service
+            <span class="opt">(Espresso drinks, iced coffee, and mocktails)</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="service" value="Bar Service"> Bar Service
+            <span class="opt">(Cocktails, beer, and wine)</span>
+          </label>
         </div>
         <span class="error" id="err-service"></span>
         <div class="field">
