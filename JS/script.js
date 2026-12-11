@@ -174,6 +174,14 @@
       const input = form.querySelector(`input[name="${name}"]:checked`);
       return input ? input.value : '';
     };
+    const updateOtherEvent = (focus = false) => {
+      const isOther = checked('eventType') === 'Others';
+      otherEvent.disabled = !isOther;
+      otherEvent.required = isOther;
+      otherEvent.setAttribute('aria-required', String(isOther));
+      if (isOther && focus) otherEvent.focus();
+      else if (!isOther) otherEvent.value = '';
+    };
 
     const showError = (id, message) => {
       $(`err-${id}`).textContent = message;
@@ -187,24 +195,23 @@
     const requireField = (id, message) => checkField(id, value(id) ? '' : message);
 
     form.querySelectorAll('input[name="eventType"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const isOther = checked('eventType') === 'Others';
-        otherEvent.disabled = !isOther;
-        if (isOther) otherEvent.focus();
-        else otherEvent.value = '';
-      });
+      radio.addEventListener('change', () => updateOtherEvent(true));
     });
+    updateOtherEvent();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const eventType = checked('eventType');
       const services = [...form.querySelectorAll('input[name="service"]:checked')].map((input) => input.value);
-      const guests = parseInt(value('guests'), 10);
+      const guests = value('guests');
 
       let eventTypeError = '';
       if (!eventType) eventTypeError = 'Choose an event type.';
-      else if (eventType === 'Others' && !value('eventOther')) eventTypeError = 'Tell us what kind of event.';
+      else if (eventType === 'Others' && !value('eventOther')) {
+        eventTypeError = 'Tell us what kind of event.';
+      }
+      otherEvent.setAttribute('aria-invalid', String(Boolean(eventTypeError && eventType === 'Others')));
 
       const results = [
         checkField('email', EMAIL_PATTERN.test(value('email')) ? '' : 'Enter a valid email address.'),
@@ -212,14 +219,10 @@
         checkField('mobile', PHONE_PATTERN.test(value('mobile')) ? '' : 'Enter a valid mobile number.'),
         showError('eventType', eventTypeError),
         requireField('eventAddress', 'Enter the address of the event.'),
-        checkField('guests', guests > 0 ? '' : 'Enter the number of guests.'),
-        requireField('eventDate', 'Choose a date.'),
         requireField('startTime', 'Choose a start time.'),
-        requireField('duration', 'Choose a service duration.'),
         requireField('setupTime', 'Choose a setup access time.'),
         requireField('venue', 'Enter the venue name and address.'),
-        showError('utilities', checked('utilities') ? '' : 'Choose an option.'),
-        showError('service', services.length ? '' : 'Choose at least one service.')
+        showError('service', services.length ? '' : 'Choose Cafe Service, Bar Service, or both.')
       ];
 
       if (!results.every(Boolean)) {
@@ -234,16 +237,18 @@
         ['Full Name', value('fullname')],
         ['Mobile Number', value('mobile')],
         ['Company/Organization', value('company') || '-'],
-        ['Event Type', eventType === 'Others' ? `Others - ${value('eventOther')}` : eventType],
+        ['Event Type', eventType === 'Others' && value('eventOther')
+          ? `Others - ${value('eventOther')}`
+          : eventType],
         ['Address of event', value('eventAddress')],
-        ['Number of guests', guests],
-        ['Date of Event', value('eventDate')],
+        ['Number of guests', guests || '-'],
+        ['Date of Event', value('eventDate') || '-'],
         ['Service Start Time', value('startTime')],
-        ['Service Duration', value('duration')],
+        ['Service Duration', value('duration') || '-'],
         ['Setup Access Time', value('setupTime')],
         ['Venue Name & Address', value('venue')],
         ['Setup Area', value('setupArea') || '-'],
-        ['Power & Water Access', checked('utilities')],
+        ['Power & Water Access', checked('utilities') || '-'],
         ['Services', services.join(', ')],
         ['Drinks or flavors', value('flavors') || '-']
       ];
