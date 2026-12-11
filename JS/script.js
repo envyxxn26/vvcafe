@@ -11,7 +11,8 @@
   const firstName = (fullName) => fullName.split(' ')[0];
 
   function openMailClient(subject, body) {
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}` +
+      `&body=${encodeURIComponent(body)}`;
   }
 
   /* Theme follows the time of day: night from 4 pm to 5 am. */
@@ -173,6 +174,14 @@
       const input = form.querySelector(`input[name="${name}"]:checked`);
       return input ? input.value : '';
     };
+    const updateOtherEvent = (focus = false) => {
+      const isOther = checked('eventType') === 'Others';
+      otherEvent.disabled = !isOther;
+      otherEvent.required = isOther;
+      otherEvent.setAttribute('aria-required', String(isOther));
+      if (isOther && focus) otherEvent.focus();
+      else if (!isOther) otherEvent.value = '';
+    };
 
     const showError = (id, message) => {
       $(`err-${id}`).textContent = message;
@@ -186,24 +195,23 @@
     const requireField = (id, message) => checkField(id, value(id) ? '' : message);
 
     form.querySelectorAll('input[name="eventType"]').forEach((radio) => {
-      radio.addEventListener('change', () => {
-        const isOther = checked('eventType') === 'Others';
-        otherEvent.disabled = !isOther;
-        if (isOther) otherEvent.focus();
-        else otherEvent.value = '';
-      });
+      radio.addEventListener('change', () => updateOtherEvent(true));
     });
+    updateOtherEvent();
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const eventType = checked('eventType');
       const services = [...form.querySelectorAll('input[name="service"]:checked')].map((input) => input.value);
-      const guests = parseInt(value('guests'), 10);
+      const guests = value('guests');
 
       let eventTypeError = '';
       if (!eventType) eventTypeError = 'Choose an event type.';
-      else if (eventType === 'Others' && !value('eventOther')) eventTypeError = 'Tell us what kind of event.';
+      else if (eventType === 'Others' && !value('eventOther')) {
+        eventTypeError = 'Tell us what kind of event.';
+      }
+      otherEvent.setAttribute('aria-invalid', String(Boolean(eventTypeError && eventType === 'Others')));
 
       const results = [
         checkField('email', EMAIL_PATTERN.test(value('email')) ? '' : 'Enter a valid email address.'),
@@ -211,14 +219,10 @@
         checkField('mobile', PHONE_PATTERN.test(value('mobile')) ? '' : 'Enter a valid mobile number.'),
         showError('eventType', eventTypeError),
         requireField('eventAddress', 'Enter the address of the event.'),
-        checkField('guests', guests > 0 ? '' : 'Enter the number of guests.'),
-        requireField('eventDate', 'Choose a date.'),
         requireField('startTime', 'Choose a start time.'),
-        requireField('duration', 'Choose a service duration.'),
         requireField('setupTime', 'Choose a setup access time.'),
         requireField('venue', 'Enter the venue name and address.'),
-        showError('utilities', checked('utilities') ? '' : 'Choose an option.'),
-        showError('service', services.length ? '' : 'Choose at least one service.')
+        showError('service', services.length ? '' : 'Choose Cafe Service, Bar Service, or both.')
       ];
 
       if (!results.every(Boolean)) {
@@ -233,16 +237,18 @@
         ['Full Name', value('fullname')],
         ['Mobile Number', value('mobile')],
         ['Company/Organization', value('company') || '-'],
-        ['Event Type', eventType === 'Others' ? `Others - ${value('eventOther')}` : eventType],
+        ['Event Type', eventType === 'Others' && value('eventOther')
+          ? `Others - ${value('eventOther')}`
+          : eventType],
         ['Address of event', value('eventAddress')],
-        ['Number of guests', guests],
-        ['Date of Event', value('eventDate')],
+        ['Number of guests', guests || '-'],
+        ['Date of Event', value('eventDate') || '-'],
         ['Service Start Time', value('startTime')],
-        ['Service Duration', value('duration')],
+        ['Service Duration', value('duration') || '-'],
         ['Setup Access Time', value('setupTime')],
         ['Venue Name & Address', value('venue')],
         ['Setup Area', value('setupArea') || '-'],
-        ['Power & Water Access', checked('utilities')],
+        ['Power & Water Access', checked('utilities') || '-'],
         ['Services', services.join(', ')],
         ['Drinks or flavors', value('flavors') || '-']
       ];
@@ -252,7 +258,8 @@
         `Mobile Bar Booking: ${value('fullname')}`,
         details.map(([label, text]) => `${label}: ${text}`).join('\n')
       );
-      status.textContent = `Thanks, ${firstName(value('fullname'))}! Your email app should open with your request. Just press send to complete the booking.`;
+      status.textContent = `Thanks, ${firstName(value('fullname'))}! Your email app should open with your request. ` +
+        'Just press send to complete the booking.';
     });
   }
 
@@ -303,7 +310,8 @@
         `Feedback from ${value('name')}`,
         details.map(([label, text]) => `${label}: ${text}`).join('\n')
       );
-      status.textContent = `Thank you, ${firstName(value('name'))}! Your email app should open. Just press send to share your feedback.`;
+      status.textContent = `Thank you, ${firstName(value('name'))}! Your email app should open. ` +
+        'Just press send to share your feedback.';
     });
   }
 
@@ -445,14 +453,35 @@
     addGroup('tea', 'Fruit Tea',
       ['Lychee', 'Strawberry', 'Wintermelon', 'Yakult', 'Strawberry Yakult', 'Lychee Yakult']);
     addGroup('korean', 'Korean Specials',
-      ['Yogurt Soju', 'Korean Screwdriver', 'Cojinganmek', 'Ujjujju Melony', 'Energizer', 'Soju Coffee', 'Pineapple Soju', 'Soju Margarita', 'Korean Fruit Punch']);
+      [
+        'Yogurt Soju', 'Korean Screwdriver', 'Cojinganmek', 'Ujjujju Melony',
+        'Energizer', 'Soju Coffee', 'Pineapple Soju', 'Soju Margarita', 'Korean Fruit Punch'
+      ]);
 
     const svg = (paths) => `<svg viewBox="0 0 24 24">${paths}</svg>`;
     const ICONS = {
-      cafe: svg('<path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/>'),
-      bar: svg('<path d="M4 5h16l-8 9z"/><path d="M12 14v6M8 20h8"/><path d="M15 5l3-3"/>'),
-      tea: svg('<path d="M6 8h12l-1.5 12h-9z"/><path d="M5 8h14"/><path d="M13 8l2-5"/><circle cx="10" cy="17" r=".7"/><circle cx="12.5" cy="17.6" r=".7"/><circle cx="14" cy="16" r=".7"/>'),
-      korean: svg('<path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8M8 18h8"/>')
+      cafe: svg(`
+        <path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/>
+        <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/>
+        <path d="M8 3v2M12 3v2"/>
+      `),
+      bar: svg(`
+        <path d="M4 5h16l-8 9z"/>
+        <path d="M12 14v6M8 20h8"/>
+        <path d="M15 5l3-3"/>
+      `),
+      tea: svg(`
+        <path d="M6 8h12l-1.5 12h-9z"/>
+        <path d="M5 8h14"/>
+        <path d="M13 8l2-5"/>
+        <circle cx="10" cy="17" r=".7"/>
+        <circle cx="12.5" cy="17.6" r=".7"/>
+        <circle cx="14" cy="16" r=".7"/>
+      `),
+      korean: svg(`
+        <path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/>
+        <path d="M8 13h8M8 18h8"/>
+      `)
     };
 
     const state = { category: 'all', group: 'all', query: '' };

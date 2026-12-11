@@ -113,7 +113,10 @@
     ['Lychee', 'Strawberry', 'Wintermelon', 'Yakult', 'Strawberry Yakult', 'Lychee Yakult']
       .map((n) => [n, { Cold: 110 }]));
   addGroup('korean', 'Korean Specials',
-    ['Yogurt Soju', 'Korean Screwdriver', 'Cojinganmek', 'Ujjujju Melony', 'Energizer', 'Soju Coffee', 'Pineapple Soju', 'Soju Margarita', 'Korean Fruit Punch'],
+    [
+      'Yogurt Soju', 'Korean Screwdriver', 'Cojinganmek', 'Ujjujju Melony',
+      'Energizer', 'Soju Coffee', 'Pineapple Soju', 'Soju Margarita', 'Korean Fruit Punch'
+    ],
     400, true);
 
   // Best sellers, most popular first; everything else follows in menu order.
@@ -131,10 +134,28 @@
   const state = { mode: 'delivery', query: '', category: 'all', sort: 'relevance', cart: [], confirmation: '' };
   const svg = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
   const ICONS = {
-    cafe: svg('<path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3v2M12 3v2"/>'),
-    bar: svg('<path d="M4 5h16l-8 9z"/><path d="M12 14v6M8 20h8"/><path d="M15 5l3-3"/>'),
-    tea: svg('<path d="M6 8h12l-1.5 12h-9z"/><path d="M5 8h14"/><path d="M13 8l2-5"/><circle cx="10" cy="17" r=".7"/><circle cx="12.5" cy="17.6" r=".7"/><circle cx="14" cy="16" r=".7"/>'),
-    korean: svg('<path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8M8 18h8"/>')
+    cafe: svg(`
+      <path d="M5 8h11v6a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5V8z"/>
+      <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/>
+      <path d="M8 3v2M12 3v2"/>
+    `),
+    bar: svg(`
+      <path d="M4 5h16l-8 9z"/>
+      <path d="M12 14v6M8 20h8"/>
+      <path d="M15 5l3-3"/>
+    `),
+    tea: svg(`
+      <path d="M6 8h12l-1.5 12h-9z"/>
+      <path d="M5 8h14"/>
+      <path d="M13 8l2-5"/>
+      <circle cx="10" cy="17" r=".7"/>
+      <circle cx="12.5" cy="17.6" r=".7"/>
+      <circle cx="14" cy="16" r=".7"/>
+    `),
+    korean: svg(`
+      <path d="M10 2h4v4l2 3v12a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/>
+      <path d="M8 13h8M8 18h8"/>
+    `)
   };
 
   const el = (tag, className, text) => {
@@ -175,7 +196,39 @@
     renderCart();
   }
 
-  const CART_ICON = '<svg class="svg-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.72,5.011H8.026c-0.271,0-0.49,0.219-0.49,0.489c0,0.271,0.219,0.489,0.49,0.489h8.962l-1.979,4.773H6.763L4.935,5.343C4.926,5.316,4.897,5.309,4.884,5.286c-0.011-0.024,0-0.051-0.017-0.074C4.833,5.166,4.025,4.081,2.33,3.908C2.068,3.883,1.822,4.075,1.795,4.344C1.767,4.612,1.962,4.853,2.231,4.88c1.143,0.118,1.703,0.738,1.808,0.866l1.91,5.661c0.066,0.199,0.252,0.333,0.463,0.333h8.924c0.116,0,0.22-0.053,0.308-0.128c0.027-0.023,0.042-0.048,0.063-0.076c0.026-0.034,0.063-0.058,0.08-0.099l2.384-5.75c0.062-0.151,0.046-0.323-0.045-0.458C18.036,5.092,17.883,5.011,17.72,5.011z"/><path d="M8.251,12.386c-1.023,0-1.856,0.834-1.856,1.856s0.833,1.853,1.856,1.853c1.021,0,1.853-0.83,1.853-1.853S9.273,12.386,8.251,12.386z M8.251,15.116c-0.484,0-0.877-0.393-0.877-0.874c0-0.484,0.394-0.878,0.877-0.878c0.482,0,0.875,0.394,0.875,0.878C9.126,14.724,8.733,15.116,8.251,15.116z"/><path d="M13.972,12.386c-1.022,0-1.855,0.834-1.855,1.856s0.833,1.853,1.855,1.853s1.854-0.83,1.854-1.853S14.994,12.386,13.972,12.386z M13.972,15.116c-0.484,0-0.878-0.393-0.878-0.874c0-0.484,0.394-0.878,0.878-0.878c0.482,0,0.875,0.394,0.875,0.878C14.847,14.724,14.454,15.116,13.972,15.116z"/></svg>';
+  const CART_ICON = `
+    <svg class="svg-icon" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M17.72,5.011H8.026
+        c-0.271,0-0.49,0.219-0.49,0.489
+        c0,0.271,0.219,0.489,0.49,0.489
+        h8.962l-1.979,4.773H6.763L4.935,5.343
+        C4.926,5.316,4.897,5.309,4.884,5.286
+        c-0.011-0.024,0-0.051-0.017-0.074
+        C4.833,5.166,4.025,4.081,2.33,3.908
+        C2.068,3.883,1.822,4.075,1.795,4.344
+        C1.767,4.612,1.962,4.853,2.231,4.88
+        c1.143,0.118,1.703,0.738,1.808,0.866
+        l1.91,5.661c0.066,0.199,0.252,0.333,0.463,0.333
+        h8.924c0.116,0,0.22-0.053,0.308-0.128
+        c0.027-0.023,0.042-0.048,0.063-0.076
+        c0.026-0.034,0.063-0.058,0.08-0.099
+        l2.384-5.75c0.062-0.151,0.046-0.323-0.045-0.458
+        C18.036,5.092,17.883,5.011,17.72,5.011z"/>
+      <path d="M8.251,12.386c-1.023,0-1.856,0.834-1.856,1.856
+        s0.833,1.853,1.856,1.853c1.021,0,1.853-0.83,1.853-1.853
+        S9.273,12.386,8.251,12.386z
+        M8.251,15.116c-0.484,0-0.877-0.393-0.877-0.874
+        c0-0.484,0.394-0.878,0.877-0.878
+        c0.482,0,0.875,0.394,0.875,0.878
+        C9.126,14.724,8.733,15.116,8.251,15.116z"/>
+      <path d="M13.972,12.386c-1.022,0-1.855,0.834-1.855,1.856
+        s0.833,1.853,1.855,1.853s1.854-0.83,1.854-1.853
+        S14.994,12.386,13.972,12.386z
+        M13.972,15.116c-0.484,0-0.878-0.393-0.878-0.874
+        c0-0.484,0.394-0.878,0.878-0.878
+        c0.482,0,0.875,0.394,0.875,0.878
+        C14.847,14.724,14.454,15.116,13.972,15.116z"/>
+    </svg>`;
 
   function createCard(drink) {
     const card = el('li', 'card');
@@ -228,7 +281,9 @@
     });
   }
 
-  const selectedOption = () => product.drink.options.find((o) => o.serving === product.serving) || product.drink.options[0];
+  const selectedOption = () => product.drink.options.find(
+    (o) => o.serving === product.serving
+  ) || product.drink.options[0];
 
   function renderProduct() {
     const { drink } = product;
@@ -330,7 +385,13 @@
         if (!items.length) return;
         const section = el('section', 'order-group');
         section.append(el('h2', 'order-group-title', group.name));
-        if (group.alcoholic) section.append(el('p', 'order-note', 'Alcoholic · served by the pint. Must be of legal drinking age.'));
+        if (group.alcoholic) {
+          section.append(el(
+            'p',
+            'order-note',
+            'Alcoholic · served by the pint. Must be of legal drinking age.'
+          ));
+        }
         const list = el('ul', 'menu-grid');
         items.forEach((d) => list.append(createCard(d)));
         section.append(list);
@@ -338,7 +399,9 @@
       });
     }
 
-    $('order-count').textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'drink' : 'drinks'}` : '';
+    $('order-count').textContent = matches.length
+      ? `${matches.length} ${matches.length === 1 ? 'drink' : 'drinks'}`
+      : '';
     if (!matches.length) menuEl.append(el('p', 'menu-empty', 'No drinks match your search.'));
   }
 
@@ -506,13 +569,21 @@
   function cardError(method) {
     const num = digits($('co-card-number').value);
     const brand = cardBrand(num);
-    if (num.length < 13 || num.length > 19 || !luhn(num)) return ['Please enter a valid card number.', $('co-card-number')];
-    if (method !== 'Credit/Debit Card' && brand !== method) return [`That card number is not a ${method} card.`, $('co-card-number')];
+    if (num.length < 13 || num.length > 19 || !luhn(num)) {
+      return ['Please enter a valid card number.', $('co-card-number')];
+    }
+    if (method !== 'Credit/Debit Card' && brand !== method) {
+      return [`That card number is not a ${method} card.`, $('co-card-number')];
+    }
     if (!$('co-card-name').value.trim()) return ['Please enter the name on the card.', $('co-card-name')];
     const m = /^(0[1-9]|1[0-2])\/(\d{2})$/.exec($('co-card-expiry').value.trim());
     const now = new Date();
-    if (!m || new Date(2000 + Number(m[2]), Number(m[1]), 1) <= now) return ['Please enter a valid expiry date (MM/YY).', $('co-card-expiry')];
-    if (!/^\d{3,4}$/.test($('co-card-cvc').value)) return ['Please enter the 3 or 4 digit security code.', $('co-card-cvc')];
+    if (!m || new Date(2000 + Number(m[2]), Number(m[1]), 1) <= now) {
+      return ['Please enter a valid expiry date (MM/YY).', $('co-card-expiry')];
+    }
+    if (!/^\d{3,4}$/.test($('co-card-cvc').value)) {
+      return ['Please enter the 3 or 4 digit security code.', $('co-card-cvc')];
+    }
     return ['', null];
   }
 
@@ -548,11 +619,15 @@
     if (delivery && !$('co-address').value.trim()) return fail('Please enter your delivery address.', $('co-address'));
     if (delivery && !$('co-city').value.trim()) return fail('Please enter your city.', $('co-city'));
     if (!name) return fail('Please enter your full name.', $('co-name'));
-    if (!PHONE_PATTERN.test($('co-phone').value.trim())) return fail('Please enter a valid mobile number.', $('co-phone'));
+    if (!PHONE_PATTERN.test($('co-phone').value.trim())) {
+      return fail('Please enter a valid mobile number.', $('co-phone'));
+    }
     const email = $('co-email').value.trim();
     if (email && !EMAIL_PATTERN.test(email)) return fail('Please enter a valid email address.', $('co-email'));
     if (!payment) return fail('Please choose a payment method.');
-    if (payment.value === 'Cash on Delivery' && !delivery) return fail('Cash on Delivery is only available for delivery orders.');
+    if (payment.value === 'Cash on Delivery' && !delivery) {
+      return fail('Cash on Delivery is only available for delivery orders.');
+    }
     if (payment.hasAttribute('data-card')) {
       const [message, field] = cardError(payment.value);
       if (message) return fail(message, field);
@@ -568,9 +643,12 @@
     locationInput.value = $('co-address').value.trim();
     branchSelect.value = $('co-branch').value;
     const paidWith = payment.hasAttribute('data-card')
-      ? `${payment.value === 'Credit/Debit Card' ? cardBrand(digits($('co-card-number').value)) || 'card' : payment.value} ending ${digits($('co-card-number').value).slice(-4)}`
+      ? `${payment.value === 'Credit/Debit Card'
+        ? cardBrand(digits($('co-card-number').value)) || 'card'
+        : payment.value} ending ${digits($('co-card-number').value).slice(-4)}`
       : payment.value;
-    state.confirmation = `Thank you, ${name.split(' ')[0]}! Your order has been placed for ${where}. Total ${peso(subtotal() + tipAmount())}, paid with ${paidWith}.`;
+    state.confirmation = `Thank you, ${name.split(' ')[0]}! Your order has been placed for ${where}. ` +
+      `Total ${peso(subtotal() + tipAmount())}, paid with ${paidWith}.`;
     state.cart = [];
     form.reset();
     checkout.close();

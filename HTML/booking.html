@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book our Mobile Bar | V&V Cafe</title>
-  <meta name="description" content="Book V&V Cafe's mobile cafe and bar for your wedding, birthday, corporate event or private gathering.">
+  <meta name="description"
+    content="Book V&V Cafe's mobile cafe and bar for your wedding, birthday, corporate event or private gathering.">
   <link rel="stylesheet" href="../CSS/styles.css">
   <noscript><style>.tp-preloader { display: none; }</style></noscript>
 </head>
@@ -26,7 +27,7 @@
 
     <form id="booking-form" class="booking-form" novalidate>
       <div class="field">
-        <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
+        <label for="email">Email</label>
         <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="err-email">
         <span class="error" id="err-email"></span>
       </div>
@@ -36,30 +37,33 @@
         <p class="group-note">We at V&amp;V Cafe would like to know more about you.</p>
         <div class="fields">
           <div class="field wide">
-            <label for="fullname">Full Name <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="fullname" name="fullname" autocomplete="name" required aria-describedby="err-fullname">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" autocomplete="name" required
+              aria-describedby="err-fullname">
             <span class="error" id="err-fullname"></span>
           </div>
           <div class="field">
-            <label for="mobile">Mobile Number <span class="req" aria-hidden="true">*</span></label>
-            <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required aria-describedby="err-mobile">
+            <label for="mobile">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" autocomplete="tel" inputmode="tel" required
+              aria-describedby="err-mobile">
             <span class="error" id="err-mobile"></span>
           </div>
           <div class="field">
-            <label for="company">Company/Organization <span class="opt">(optional)</span></label>
+            <label for="company">Company/Organization</label>
             <input type="text" id="company" name="company" autocomplete="organization">
           </div>
         </div>
       </fieldset>
 
       <fieldset class="group">
-        <legend>Event Type <span class="req" aria-hidden="true">*</span></legend>
-        <div class="choices" role="radiogroup" aria-describedby="err-eventType">
+        <legend>Event Type</legend>
+        <div class="choices" role="radiogroup" aria-required="true" aria-describedby="err-eventType">
           <label class="choice"><input type="radio" name="eventType" value="Wedding"> Wedding</label>
           <label class="choice"><input type="radio" name="eventType" value="Birthday/Debut"> Birthday/Debut</label>
           <label class="choice"><input type="radio" name="eventType" value="Corporate Event"> Corporate Event</label>
           <label class="choice"><input type="radio" name="eventType" value="Others"> Others:</label>
-          <input type="text" id="eventOther" name="eventOther" aria-label="Other event type" disabled>
+          <input type="text" id="eventOther" name="eventOther" aria-label="Other event type"
+            aria-describedby="err-eventType" disabled>
         </div>
         <span class="error" id="err-eventType"></span>
       </fieldset>
@@ -68,28 +72,27 @@
         <legend>Event Details</legend>
         <div class="fields">
           <div class="field wide">
-            <label for="eventAddress">Address of event <span class="req" aria-hidden="true">*</span></label>
-            <input type="text" id="eventAddress" name="eventAddress" autocomplete="street-address" required aria-describedby="err-eventAddress">
+            <label for="eventAddress">Address of event</label>
+            <input type="text" id="eventAddress" name="eventAddress" autocomplete="street-address" required
+              aria-describedby="err-eventAddress">
             <span class="error" id="err-eventAddress"></span>
           </div>
           <div class="field">
-            <label for="guests">Number of guests <span class="req" aria-hidden="true">*</span></label>
-            <input type="number" id="guests" name="guests" min="1" step="1" inputmode="numeric" required aria-describedby="err-guests">
-            <span class="error" id="err-guests"></span>
+            <label for="guests">Number of guests</label>
+            <input type="number" id="guests" name="guests" min="1" step="1" inputmode="numeric">
           </div>
           <div class="field">
-            <label for="eventDate">Date of Event <span class="req" aria-hidden="true">*</span></label>
-            <input type="date" id="eventDate" name="eventDate" required aria-describedby="err-eventDate">
-            <span class="error" id="err-eventDate"></span>
+            <label for="eventDate">Date of Event</label>
+            <input type="date" id="eventDate" name="eventDate">
           </div>
           <div class="field">
-            <label for="startTime">Service Start Time <span class="req" aria-hidden="true">*</span></label>
+            <label for="startTime">Service Start Time</label>
             <input type="time" id="startTime" name="startTime" required aria-describedby="err-startTime">
             <span class="error" id="err-startTime"></span>
           </div>
           <div class="field">
-            <label for="duration">Service Duration <span class="req" aria-hidden="true">*</span></label>
-            <select id="duration" name="duration" required aria-describedby="err-duration">
+            <label for="duration">Service Duration</label>
+            <select id="duration" name="duration">
               <option value="">Select duration</option>
               <option>2 hours</option>
               <option>3 hours</option>
@@ -99,15 +102,14 @@
               <option>7 hours</option>
               <option>8 hours or more</option>
             </select>
-            <span class="error" id="err-duration"></span>
           </div>
           <div class="field">
-            <label for="setupTime">Setup Access Time <span class="req" aria-hidden="true">*</span></label>
+            <label for="setupTime">Setup Access Time</label>
             <input type="time" id="setupTime" name="setupTime" required aria-describedby="err-setupTime">
             <span class="error" id="err-setupTime"></span>
           </div>
           <div class="field wide">
-            <label for="venue">Venue Name &amp; Address <span class="req" aria-hidden="true">*</span></label>
+            <label for="venue">Venue Name &amp; Address</label>
             <input type="text" id="venue" name="venue" required aria-describedby="err-venue">
             <span class="error" id="err-venue"></span>
           </div>
@@ -116,23 +118,30 @@
             <input type="text" id="setupArea" name="setupArea" placeholder="e.g. garden, ballroom corner, poolside">
           </div>
           <fieldset class="subgroup">
-            <legend>Power &amp; Water Access at venue <span class="req" aria-hidden="true">*</span></legend>
-            <div class="choices" role="radiogroup" aria-describedby="err-utilities">
+            <legend>Power &amp; Water Access at venue</legend>
+            <div class="choices" role="radiogroup">
               <label class="choice"><input type="radio" name="utilities" value="Power only"> Power only</label>
               <label class="choice"><input type="radio" name="utilities" value="Water only"> Water only</label>
               <label class="choice"><input type="radio" name="utilities" value="Both available"> Both available</label>
-              <label class="choice"><input type="radio" name="utilities" value="Neither/Not sure"> Neither/Not sure</label>
+              <label class="choice">
+                <input type="radio" name="utilities" value="Neither/Not sure"> Neither/Not sure
+              </label>
             </div>
-            <span class="error" id="err-utilities"></span>
           </fieldset>
         </div>
       </fieldset>
 
       <fieldset class="group">
-        <legend>What would you like us to serve? <span class="req" aria-hidden="true">*</span></legend>
-        <div class="choices stacked" role="group" aria-describedby="err-service">
-          <label class="choice"><input type="checkbox" name="service" value="Cafe Service"> Cafe Service <span class="opt">(Espresso drinks, iced coffee, and mocktails)</span></label>
-          <label class="choice"><input type="checkbox" name="service" value="Bar Service"> Bar Service <span class="opt">(Cocktails, beer, and wine)</span></label>
+        <legend>What would you like us to serve?</legend>
+        <div class="choices stacked" role="group" aria-required="true" aria-describedby="err-service">
+          <label class="choice">
+            <input type="checkbox" name="service" value="Cafe Service"> Cafe Service
+            <span class="opt">(Espresso drinks, iced coffee, and mocktails)</span>
+          </label>
+          <label class="choice">
+            <input type="checkbox" name="service" value="Bar Service"> Bar Service
+            <span class="opt">(Cocktails, beer, and wine)</span>
+          </label>
         </div>
         <span class="error" id="err-service"></span>
         <div class="field">
