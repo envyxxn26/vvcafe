@@ -318,23 +318,55 @@
   /* ---------- Testimonials page: screenshot lightbox ---------- */
   function initGallery() {
     const lightbox = $('lightbox');
-    if (!lightbox) return;
+    if (lightbox) {
+      const image = $('lightbox-img');
 
-    const image = $('lightbox-img');
-
-    document.querySelectorAll('.shot').forEach((shot) => {
-      shot.addEventListener('click', () => {
-        const thumb = shot.querySelector('img');
-        image.src = shot.dataset.full;
-        image.alt = thumb.alt;
-        lightbox.showModal();
+      document.querySelectorAll('.shot').forEach((shot) => {
+        shot.addEventListener('click', () => {
+          const thumb = shot.querySelector('img');
+          image.src = shot.dataset.full;
+          image.alt = thumb.alt;
+          lightbox.showModal();
+        });
       });
-    });
 
-    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.close();
-    });
+      lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+    }
+
+    const eventLightbox = $('event-lightbox');
+    if (eventLightbox) {
+      const eventImage = $('event-lightbox-img');
+      const closeButton = $('event-lightbox-close');
+
+      document.querySelectorAll('.home .slider .photo').forEach((photo) => {
+        photo.tabIndex = 0;
+        photo.setAttribute('role', 'button');
+        photo.setAttribute('aria-label', `View ${photo.alt || 'event photo'} full size`);
+
+        const openPhoto = () => {
+          eventImage.src = photo.currentSrc || photo.src;
+          eventImage.alt = photo.alt;
+          eventLightbox.showModal();
+          closeButton.focus();
+        };
+
+        photo.addEventListener('click', openPhoto);
+        photo.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            openPhoto();
+          }
+        });
+      });
+
+      closeButton.addEventListener('click', () => eventLightbox.close());
+      eventLightbox.addEventListener('click', (event) => {
+        if (event.target === eventLightbox) eventLightbox.close();
+      });
+    }
   }
 
   /* ---------- Homepage: recent events slider ---------- */
