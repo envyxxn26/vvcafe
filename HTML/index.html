@@ -56,8 +56,9 @@
             <stop offset="1" stop-color="#cdc4ec"/>
           </linearGradient>
           <linearGradient id="tq" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ffd36b"/>
-            <stop offset="1" stop-color="#e48a24"/>
+            <stop offset="0" stop-color="#E74C24"/>
+            <stop offset=".55" stop-color="#FF6A1A"/>
+            <stop offset="1" stop-color="#C92A1A"/>
           </linearGradient>
           <clipPath id="halfL"><rect x="0" y="0" width="415" height="600"/></clipPath>
           <clipPath id="halfR"><rect x="415" y="0" width="385" height="600"/></clipPath>
@@ -111,7 +112,7 @@
         <g clip-path="url(#inside)">
           <g class="liquid">
             <rect x="460" y="334" width="100" height="150" fill="url(#tq)"/>
-            <ellipse cx="510" cy="334" rx="44" ry="4.5" fill="#ffd36b" opacity=".75"/>
+            <ellipse cx="510" cy="334" rx="44" ry="4.5" fill="#FF7A1A" opacity=".8"/>
           </g>
         </g>
         <path d="M460 330 H560 L548 470 Q547 482 535 482 H485 Q473 482 472 470 Z"
@@ -141,25 +142,25 @@
       <p>Tell us the occasion and we'll shape the bar around it.</p>
       <div class="cards">
         <article>
-          <div class="photo">Your photo</div>
+          <img class="photo" src="../assets/wedding.jpg" alt="Elegant wedding reception venue">
           <h3>Weddings</h3>
           <p>Signature mocktails &amp; cocktails for everybody in the reception to create an experience that brings people together, and makes your wedding more memorable.</p>
           <a href="booking.html">Plan this event</a>
         </article>
         <article>
-          <div class="photo">Your photo</div>
+          <img class="photo" src="../assets/debut.jpg" alt="Birthday cake at a debut celebration">
           <h3>Birthdays &amp; Debuts</h3>
           <p>A variety of drinks for everyone to enjoy, creating a fun experience that brings guests together and makes your celebration even more memorable.</p>
           <a href="booking.html">Plan this event</a>
         </article>
         <article>
-          <div class="photo">Your photo</div>
+          <img class="photo" src="../assets/private.jpeg" alt="Decorated private party venue">
           <h3>Private Parties</h3>
           <p>A variety of drinks for everyone to enjoy at reunions, house parties, intimate gatherings, and private celebrations, adding a fun and personal touch that makes every occasion more memorable.</p>
           <a href="booking.html">Plan this event</a>
         </article>
         <article>
-          <div class="photo">Your photo</div>
+          <img class="photo" src="../assets/corporate.jpg" alt="Guests celebrating at a corporate event">
           <h3>Corporate Events</h3>
           <p>A variety of drinks for everyone to enjoy at company parties, product launches, team buildings, and corporate gatherings, creating a welcoming experience that encourages connections and leaves a lasting impression.</p>
           <a href="booking.html">Plan this event</a>
@@ -360,7 +361,44 @@
     <!-- Package cards -->
     <section class="packages" id="price-list" aria-label="Price list">
       <h2>Packages by guest count</h2>
-      <ul><li>Customizable setups</li><li>Coffee and cocktails</li><li>Brought to your venue</li></ul>
+      <div class="package-features" aria-label="Package features">
+        <article class="package-feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M4 7h16M7 3v8m10-8v8M5 11h14v9H5z"/>
+              <path d="M8 15h8M12 11v9"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Customizable setups</strong>
+            <small>Styled for your event</small>
+          </span>
+        </article>
+        <article class="package-feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/>
+              <path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 4v2M12 4v2"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Coffee and cocktails</strong>
+            <small>Something for everyone</small>
+          </span>
+        </article>
+        <article class="package-feature">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/>
+              <circle cx="12" cy="10" r="2.5"/>
+            </svg>
+          </span>
+          <span>
+            <strong>Brought to your venue</strong>
+            <small>Setup and service included</small>
+          </span>
+        </article>
+      </div>
       <div class="cards">
         <article class="plan">
           <h3>50 guests</h3><b>₱ 00,000</b>
@@ -390,23 +428,23 @@
       <h2>Add something extra</h2>
       <div class="cards">
         <article class="addon">
-          <div class="photo">Your photo</div><h3>Flaming shots</h3>
+          <img class="photo" src="../assets/flaming_shot.jpg" alt="Flaming shots show"><h3>Flaming shots</h3>
           <p>A short fire show with every round.</p>
         </article>
         <article class="addon">
-          <div class="photo">Your photo</div><h3>Roving bartender</h3>
+          <img class="photo" src="../assets/roving_bartender.jpg" alt="Roving bartender serving drinks"><h3>Roving bartender</h3>
           <p>Drinks poured right where your guests are.</p>
         </article>
         <article class="addon">
-          <div class="photo">Your photo</div><h3>Photo booth</h3>
+          <img class="photo" src="../assets/photobooth.jpg" alt="Photo booth at an event"><h3>Photo booth</h3>
           <p>Prints your guests can take home.</p>
         </article>
         <article class="addon">
-          <div class="photo">Your photo</div><h3>Syringe shots</h3>
+          <img class="photo" src="../assets/syringe.jpg" alt="Colorful syringe shots"><h3>Syringe shots</h3>
           <p>Small, colorful shots for the daring.</p>
         </article>
         <article class="addon">
-          <div class="photo">Your photo</div><h3>Beer pong</h3>
+          <img class="photo" src="../assets/beer_pong.jpg" alt="Beer pong table and cups"><h3>Beer pong</h3>
           <p>A table, cups and some friendly rivalry.</p>
         </article>
       </div>
@@ -418,15 +456,27 @@
     <section class="addons events" id="gallery" aria-label="Gallery">
       <h2>From our recent events</h2>
       <div class="slider" aria-label="Recent events">
-        <figure><div class="photo">Event photo 1</div><figcaption>Event title 1</figcaption></figure>
-        <figure hidden><div class="photo">Event photo 2</div><figcaption>Event title 2</figcaption></figure>
-        <figure hidden><div class="photo">Event photo 3</div><figcaption>Event title 3</figcaption></figure>
-        <figure hidden><div class="photo">Event photo 4</div><figcaption>Event title 4</figcaption></figure>
-        <figure hidden><div class="photo">Event photo 5</div><figcaption>Event title 5</figcaption></figure>
+        <figure>
+          <img class="photo" src="../assets/event_1.jpg" alt="V&V Cafe mobile bar at a recent event">
+          <figcaption>BARE MNL Celebration</figcaption>
+        </figure>
+        <figure hidden>
+          <img class="photo" src="../assets/event_2.jpg" alt="Decorated celebration at a recent event">
+          <figcaption>Ysabelle's 7th Birthday</figcaption>
+        </figure>
+        <figure hidden>
+          <img class="photo" src="../assets/event_3.jpg" alt="Cosplay-themed event at a recent event">
+          <figcaption>Pippa's Magical 7th Birthday</figcaption>
+        </figure>
         <button type="button" data-step="-1" aria-label="Previous event">‹</button>
         <button type="button" data-step="1" aria-label="Next event">›</button>
       </div>
     </section>
+
+    <dialog class="lightbox event-lightbox" id="event-lightbox" aria-label="Full-size event photo">
+      <button type="button" class="lightbox-close" id="event-lightbox-close" aria-label="Close photo">&times;</button>
+      <img id="event-lightbox-img" src="" alt="">
+    </dialog>
 
     <!-- Customer review -->
     <section class="occasions" id="testimonial" aria-label="Testimonial">

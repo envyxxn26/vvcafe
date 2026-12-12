@@ -8,8 +8,9 @@
   const $ = (id) => document.getElementById(id);
   const peso = (n) => `₱${n.toLocaleString('en-PH')}`;
 
-  // Alcoholic drinks are sold by the pint only; others come hot (12oz) or iced (16oz).
+  // Bar drinks are sold by the pint; Korean specials are served by the 12oz glass.
   const PINT_ML = 'Pint (16oz)';
+  const KOREAN_SIZE = '12oz';
   const DESCRIPTIONS = {
     'Americano': 'Bold espresso lengthened with water for a clean, smooth cup.',
     'Cafe Latte': 'Espresso with silky steamed milk and a light layer of foam.',
@@ -23,7 +24,7 @@
     'Strawberry Latte': 'Strawberry puree layered with cold milk.',
     'Bela Luna': 'Our house cocktail, smooth and lightly sweet.',
     'Amaretto Sour': 'Almond-sweet amaretto balanced with fresh citrus.',
-    'Margarito': 'Tequila, lime and orange liqueur with a salted rim.',
+    'Margarita': 'Tequila, lime and orange liqueur with a salted rim.',
     'White Russian': 'Vodka and coffee liqueur topped with cream.',
     'Black Russian': 'Vodka and coffee liqueur served simple and strong.',
     'Mudslide': 'Vodka, coffee and Irish cream blended into a dessert-like drink.',
@@ -68,10 +69,12 @@
     serving === 'Hot' ? { serving: 'Hot', size: '12oz', price } : { serving: 'Iced', size: '16oz', price }));
   const groups = [];
   const addGroup = (category, name, items, price, alcoholic) => {
+    const unit = category === 'korean' ? 'glass' : alcoholic ? 'pint' : 'drink';
     groups.push({
       category,
       name,
       alcoholic,
+      unit,
       drinks: items.map((item) => {
         const [drink, prices] = Array.isArray(item) ? item : [item, null];
         return {
@@ -79,8 +82,11 @@
           group: name,
           category,
           alcoholic,
+          unit,
           description: DESCRIPTIONS[drink] || `${drink} from our ${name.toLowerCase()} menu.`,
-          options: alcoholic ? [{ serving: null, size: PINT_ML, price }] : servingOptions(prices)
+          options: alcoholic
+            ? [{ serving: null, size: unit === 'glass' ? KOREAN_SIZE : PINT_ML, price }]
+            : servingOptions(prices)
         };
       })
     });
@@ -196,45 +202,14 @@
     renderCart();
   }
 
-  const CART_ICON = `
-    <svg class="svg-icon" viewBox="0 0 20 20" aria-hidden="true">
-      <path d="M17.72,5.011H8.026
-        c-0.271,0-0.49,0.219-0.49,0.489
-        c0,0.271,0.219,0.489,0.49,0.489
-        h8.962l-1.979,4.773H6.763L4.935,5.343
-        C4.926,5.316,4.897,5.309,4.884,5.286
-        c-0.011-0.024,0-0.051-0.017-0.074
-        C4.833,5.166,4.025,4.081,2.33,3.908
-        C2.068,3.883,1.822,4.075,1.795,4.344
-        C1.767,4.612,1.962,4.853,2.231,4.88
-        c1.143,0.118,1.703,0.738,1.808,0.866
-        l1.91,5.661c0.066,0.199,0.252,0.333,0.463,0.333
-        h8.924c0.116,0,0.22-0.053,0.308-0.128
-        c0.027-0.023,0.042-0.048,0.063-0.076
-        c0.026-0.034,0.063-0.058,0.08-0.099
-        l2.384-5.75c0.062-0.151,0.046-0.323-0.045-0.458
-        C18.036,5.092,17.883,5.011,17.72,5.011z"/>
-      <path d="M8.251,12.386c-1.023,0-1.856,0.834-1.856,1.856
-        s0.833,1.853,1.856,1.853c1.021,0,1.853-0.83,1.853-1.853
-        S9.273,12.386,8.251,12.386z
-        M8.251,15.116c-0.484,0-0.877-0.393-0.877-0.874
-        c0-0.484,0.394-0.878,0.877-0.878
-        c0.482,0,0.875,0.394,0.875,0.878
-        C9.126,14.724,8.733,15.116,8.251,15.116z"/>
-      <path d="M13.972,12.386c-1.022,0-1.855,0.834-1.855,1.856
-        s0.833,1.853,1.855,1.853s1.854-0.83,1.854-1.853
-        S14.994,12.386,13.972,12.386z
-        M13.972,15.116c-0.484,0-0.878-0.393-0.878-0.874
-        c0-0.484,0.394-0.878,0.878-0.878
-        c0.482,0,0.875,0.394,0.875,0.878
-        C14.847,14.724,14.454,15.116,13.972,15.116z"/>
-    </svg>`;
-
   function createCard(drink) {
     const card = el('li', 'card');
     card.dataset.cat = drink.category;
 
     const img = el('div', 'card-img');
+    if (drink.name === 'Tequila Shot' || drink.name === 'Margarito') {
+      img.classList.add('tequila-gradient');
+    }
     img.innerHTML = ICONS[drink.category];
     if (drink.alcoholic) img.append(el('span', 'card-badge', '21+'));
 
@@ -242,12 +217,33 @@
     info.append(el('p', 'text-title', drink.name), el('p', 'text-body', drink.description));
 
     const price = el('span', 'text-title', `${drink.options.length > 1 ? 'From ' : ''}${peso(drink.minPrice)}`);
-    if (drink.alcoholic) price.append(el('small', 'card-unit', ' / pint'));
+    if (drink.alcoholic) price.append(el('small', 'card-unit', ` / ${drink.unit}`));
 
-    const add = el('button', 'card-button');
+    const add = el('button', 'cart-btn');
     add.type = 'button';
-    add.setAttribute('aria-label', `Order ${drink.name}`);
-    add.innerHTML = CART_ICON;
+    const cartLoader = el('span', 'cart-loader');
+    cartLoader.setAttribute('aria-hidden', 'true');
+    cartLoader.innerHTML = `
+      <span class="cart-icon">
+        <svg viewBox="0 0 140 120" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="35" y1="90" x2="110" y2="90"/>
+            <line x1="40" y1="90" x2="50" y2="70"/>
+            <polyline points="10,15 25,15 40,30"/>
+            <line x1="40" y1="30" x2="50" y2="70"/>
+            <line x1="68" y1="30" x2="71" y2="70"/>
+            <line x1="96" y1="30" x2="93" y2="70"/>
+            <line x1="125" y1="30" x2="115" y2="70"/>
+            <line x1="40" y1="30" x2="125" y2="30"/>
+            <line x1="43" y1="43" x2="122" y2="43"/>
+            <line x1="47" y1="57" x2="118" y2="57"/>
+            <line x1="50" y1="70" x2="115" y2="70"/>
+            <circle cx="45" cy="105" r="8"/>
+            <circle cx="105" cy="105" r="8"/>
+          </g>
+        </svg>
+      </span>`;
+    add.append(cartLoader, el('span', 'sr-only', `Order ${drink.name}`));
     add.addEventListener('click', () => openProduct(drink));
 
     const footer = el('div', 'card-footer');
@@ -309,8 +305,11 @@
     }
 
     $('pm-qty').textContent = product.qty;
-    $('pm-qty-label').textContent = drink.alcoholic ? 'Pints' : 'Quantity';
-    $('pm-add-price').textContent = peso(option.price * product.qty);
+    $('pm-qty-label').textContent = drink.unit === 'pint' ? 'Pints'
+      : drink.unit === 'glass' ? 'Glasses' : 'Quantity';
+    const total = peso(option.price * product.qty);
+    $('pm-add-price').textContent = total;
+    $('pm-add').setAttribute('aria-label', `Add to Cart. Total ${total}`);
   }
 
   function openProduct(drink) {
@@ -323,6 +322,7 @@
     });
     $('pm-art').innerHTML = ICONS[drink.category];
     $('pm-art').dataset.cat = drink.category;
+    $('pm-art').classList.toggle('tequila-gradient', drink.name === 'Tequila Shot' || drink.name === 'Margarito');
     $('pm-name').textContent = drink.name;
     $('pm-desc').textContent = drink.description;
     $('pm-note').value = '';
@@ -346,7 +346,8 @@
       note: $('pm-note').value.trim(),
       price: option.price,
       qty: product.qty,
-      alcoholic: drink.alcoholic
+      alcoholic: drink.alcoholic,
+      unit: drink.unit
     });
     modal.close();
   });
@@ -389,7 +390,9 @@
           section.append(el(
             'p',
             'order-note',
-            'Alcoholic · served by the pint. Must be of legal drinking age.'
+            group.unit === 'glass'
+              ? 'Alcoholic · served by the glass (12oz). Must be of legal drinking age.'
+              : 'Alcoholic · served by the pint. Must be of legal drinking age.'
           ));
         }
         const list = el('ul', 'menu-grid');
@@ -455,7 +458,8 @@
         return b;
       };
       const count = el('span', '', String(line.qty));
-      count.setAttribute('aria-label', `${line.qty} ${line.alcoholic ? 'pints' : 'drinks'}`);
+      const unit = line.unit === 'glass' ? 'glasses' : line.unit === 'pint' ? 'pints' : 'drinks';
+      count.setAttribute('aria-label', `${line.qty} ${unit}`);
       qty.append(mk('−', 'Decrease', -1), count, mk('+', 'Increase', 1));
 
       li.append(info, qty, el('span', 'cart-line-total', peso(line.price * line.qty)));
@@ -497,13 +501,6 @@
     $('co-tip-wrap').hidden = !delivery;
     $('co-tip-row').hidden = !delivery;
     $('co-tip-custom').hidden = form.querySelector('input[name="co-tip"]:checked').value !== 'custom';
-
-    // Cash on Delivery only makes sense when the order is delivered.
-    const cod = $('co-cod');
-    const codInput = cod.querySelector('input');
-    cod.classList.toggle('is-disabled', !delivery);
-    codInput.disabled = !delivery;
-    if (!delivery && codInput.checked) codInput.checked = false;
 
     const chosen = form.querySelector('input[name="co-payment"]:checked');
     $('co-card-form').hidden = !(chosen && chosen.hasAttribute('data-card'));
@@ -625,9 +622,6 @@
     const email = $('co-email').value.trim();
     if (email && !EMAIL_PATTERN.test(email)) return fail('Please enter a valid email address.', $('co-email'));
     if (!payment) return fail('Please choose a payment method.');
-    if (payment.value === 'Cash on Delivery' && !delivery) {
-      return fail('Cash on Delivery is only available for delivery orders.');
-    }
     if (payment.hasAttribute('data-card')) {
       const [message, field] = cardError(payment.value);
       if (message) return fail(message, field);
